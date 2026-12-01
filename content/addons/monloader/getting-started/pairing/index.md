@@ -15,7 +15,9 @@ this page is the monloader side.
    **Monbooru**. The default is right when both run from monbooru's
    compose file, or on the same computer for a desktop build.
 2. Under **Pairing**, click **Connect to monbooru**.
-3. In monbooru, approve the request under **Settings -> Plugins**.
+3. In monbooru, approve the request under **Settings -> Plugins**,
+   unless it's
+   [approved automatically](../../../pairing.md#pairing-without-a-click).
 
    ![The pairing request waiting for approval in monbooru](approve-request.webp)
 
@@ -27,8 +29,7 @@ this page is the monloader side.
 ## Pair with monsender
 
 The extension asks from its own options, and you approve the request
-here under **Settings -> Pairing**, in the **Monsender extension**
-block.
+here under **Settings -> Pairing**, in the **Apps** block.
 [monsender setup](../../../monsender/getting-started/setup/index.md)
 has the steps.
 

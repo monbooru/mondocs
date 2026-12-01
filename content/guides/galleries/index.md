@@ -3,10 +3,11 @@ title: Galleries
 weight: 80
 ---
 
-A gallery is a folder of images with its own database: its own tags,
-saved searches, collections and relations. Use more than one to keep
-things fully apart, say art in one and family photos in another, and
-switch between them from the footer.
+A gallery is a folder of images with its own database: its own tags
+(except the [global ones](../tag-cleanup/index.md#global-tags)), saved
+searches, collections and relations. Use more than one to keep things
+fully apart, say art in one and family photos in another, and switch
+between them from the footer.
 
 ![Gallery management in Settings](settings-galleries.webp)
 

@@ -59,9 +59,10 @@ side, one at a time. Decide what each pair is, or skip it for later.
 The line between the two images says why they were paired: how close
 their fingerprints are, which rare tags they share, or both.
 
-Marking a pair **Duplicate** keeps the image on the left as the
-original and offers to delete the file on the right. If the right one
-has tags the left one lacks, you can copy them over first.
+Marking a pair **Same image** keeps the image on the left as the
+original and asks whether to delete the file on the right. If the
+right one has tags or sources the original lacks, you can copy them
+over first.
 
 ## Browsing and undoing
 
@@ -76,8 +77,8 @@ again** when you change your mind.
 
 - **Duplicate images** goes through the duplicate groups you declared,
   two different files you said are the same picture. It deletes the
-  copies and keeps the original, and **[copy tags]** first copies the
-  copies' tags onto the original.
+  copies and keeps the original. **[copy tags]** and **[copy sources]**
+  first copy the copies' tags and sources onto the original.
 - **Duplicate files** goes through files that are byte-for-byte
   identical but stored in more than one place on disk. monbooru already
   treats them as one image, so this only deletes the extra files.

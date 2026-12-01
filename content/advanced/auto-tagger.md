@@ -6,13 +6,15 @@ weight: 30
 The [auto-tagger guide](../guides/auto-tagger/index.md) covers
 installing and running taggers. This page is about making them faster
 with a GPU, bringing your own models, and the settings that only live
-in files.
+in files. The worker settings named here are the local worker's; a
+worker on another machine takes its own from
+[Workers](workers.md#monworkers-settings).
 
 ## Running on a GPU
 
-Tagging runs on the CPU by default. To use a GPU, pick an execution
-provider under **Settings -> Auto-Tagger** (or set
-`tagger.execution_provider`):
+Tagging runs on the CPU by default. To use a GPU, pick it under
+**Settings -> Auto-Tagger -> Local worker -> Execution provider** (or
+set `tagger.execution_provider`):
 
 | Provider | For |
 |---|---|
@@ -22,29 +24,50 @@ provider under **Settings -> Auto-Tagger** (or set
 | `openvino` | Intel GPUs |
 | `coreml`, `coremlv2` | Apple hardware |
 
-The Windows downloads already carry a runtime built with DirectML, so
-`directml` works with nothing else to install. Every other provider
-needs an ONNX Runtime built for it: take one from the
+The bundled Windows downloads already carry a runtime built with
+DirectML, so `directml` works with nothing else to install. `cuda` and
+`tensorrt` need two things that don't come with monbooru or monworker.
+
+The first is an ONNX Runtime built for them: take the archive with
+`gpu` in its name from the
 [ONNX Runtime releases](https://github.com/microsoft/onnxruntime/releases)
-(1.21 or newer) and either put it next to the program in place of the
-`onnxruntime.dll` or `libonnxruntime.so` that came with it, or point
-`ORT_LIB_PATH` at it. The libraries the provider itself needs go in
-the same folder. Restart monbooru afterwards.
+and copy the libraries in its `lib` folder next to
+monworker (in a bundled download, the monbooru folder), over the
+`onnxruntime.dll` or `libonnxruntime.so` that came with it. Or leave
+them where they are and point `ORT_LIB_PATH` at that one file.
+
+The second is NVIDIA's own libraries: CUDA and cuDNN for `cuda`,
+TensorRT on top of them for `tensorrt`. Which versions depends on the
+ONNX Runtime release you took; the
+[CUDA](https://onnxruntime.ai/docs/execution-providers/CUDA-ExecutionProvider.html#requirements)
+and
+[TensorRT](https://onnxruntime.ai/docs/execution-providers/TensorRT-ExecutionProvider.html#requirements)
+pages have the table. On Windows their DLLs go next to monworker too;
+on Linux they have to be on the library path. Restart the worker
+afterwards (for the local one, restart monbooru).
+
+Those releases have no build for `openvino`: use the `-openvino`
+Docker image, monbooru's or monworker's.
 
 On Docker, the default image is CPU-only. Use the `-cuda` image tag
 for NVIDIA or `-openvino` for Intel, and pass the GPU into the
 container the usual way; the compose file has a commented example for
 each. An Intel GPU also needs `/dev/dri` passed in and the container
-added to the host's render group. Both tags are amd64 only.
+added to the host's render group. Both tags are amd64 only, and
+neither carries TensorRT.
 
 The first GPU run compiles the model and caches the result under the
 data folder (`.nv-cache/` for CUDA, `.openvino-cache/` for OpenVINO),
 so keep that folder on a persistent volume.
 
-**Settings -> Auto-Tagger -> Parallel workers** (`tagger.parallel`,
-default 4) is how many images are prepared and tagged at once. On a
-GPU, raise it if the GPU sits idle waiting for images. DirectML
-tags one image at a time whatever you set.
+On a GPU, raise **Parallel images** under
+**Settings -> Auto-Tagger -> Local worker** (`tagger.parallel`,
+default 4) if the GPU sits idle during a job; **CPU threads** beside it
+(`tagger.cpu_threads`) caps the cores its models use. If
+**Settings -> Stats** shows slots waiting for a call during a job,
+monbooru isn't preparing images fast enough: raise **Images prepared
+at once** in the Workers block (`tagger.prepare_parallel`, `auto` at
+0). DirectML tags one image at a time whatever you set.
 
 ## More models
 
@@ -59,7 +82,8 @@ A registry folder holds a `model.json` (the description, the default
 thresholds and the files to download), and when the model needs them
 a `profile_default.json` and a `dispatch_default.json`. Leave those
 two alone, a newer copy of the folder replaces them. Your own changes
-go in `tagger.json` and `dispatch.json` beside them.
+to how the model is fed go in a `tagger.json` beside them; your label
+rules are kept in the data folder.
 
 ## Your own models
 
@@ -128,8 +152,9 @@ examples.
 ## Label rules (dispatch.json)
 
 The mappings tab of a tagger's **Configure** dialog is the easy way to
-change where a label goes. It saves your rules as `dispatch.json` next
-to the model, and you can also write or share that file by hand:
+change where a label goes. It saves your rules in the data folder as
+`<tagger>.dispatch.json` (`wd-swinv2.dispatch.json`, say). You can
+also write or share that file by hand:
 
 ```json
 {
@@ -147,17 +172,18 @@ to the model, and you can also write or share that file by hand:
 - `name`, if set, renames the tag. A rule into `rating` has to end on
   one of the four ratings.
 
-monbooru ships rules of its own for the suggested taggers, taken from
-their registry folders, and any other model from the registry brings
-its own as `dispatch_default.json`. Your file goes on top: a rule for
-the same label replaces the shipped one, a new label is added.
+The suggested taggers come with rules of their own, taken from their
+registry folders, and any other model from the registry brings its own
+as `dispatch_default.json`. Your file goes on top: a rule for the same
+label replaces the shipped one, a new label is added.
 
 ## Memory
 
 A model stays loaded for 15 minutes after its last run, then unloads
-to free RAM and VRAM. **Settings -> Auto-Tagger** has the delay
-(`tagger.idle_release_after_minutes`); `0` unloads right after each
-run. **Settings -> Maintenance -> Free memory** unloads it on the
+to free RAM and VRAM.
+**Settings -> Auto-Tagger -> Local worker -> Unload the model after**
+sets the delay (`tagger.idle_release_after_minutes`).
+**Settings -> Maintenance -> Free memory** unloads the models on the
 spot.
 
 ## Videos and archives
@@ -171,7 +197,6 @@ of the frames that is. Set it to `0` and one frame is enough.
 
 | Variable | What it does |
 |---|---|
-| `MONBOORU_TAGGER_WORKER_LOG` | Log level (`warn` / `info` / `debug`) for the tagger process only. Unset, it follows monbooru's own level. |
+| `MONBOORU_TAGGER_WORKER_LOG` | Log level (`warn` / `info` / `debug`) for the local worker only. Unset, it follows monbooru's own level. |
 | `MONBOORU_TAGGER_DIRECTML_DEVICE_ID` | Which GPU DirectML uses, by adapter number. Defaults to `0`. |
-| `ORT_LIB_PATH` | Full path to the ONNX Runtime library, when it isn't next to the program or on the system library path. |
 | `CUDA_CACHE_PATH` | Where CUDA keeps its compiled cache. Defaults to `.nv-cache/` in the data folder. |

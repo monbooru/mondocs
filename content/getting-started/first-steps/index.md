@@ -17,8 +17,8 @@ There are two ways in:
   before it started are picked up by a sync: click **sync** at the top
   right. Subfolders are fine, and show up as a folder tree in the
   sidebar.
-- **Upload from the browser**: open **Inbox** in the top menu and drop
-  files on the drop zone at the top.
+- **Upload from the browser**: open **Inbox** in the top menu, drop
+  files on the drop zone at the top and press **[Upload]**.
 
 monbooru takes JPEG, PNG, WebP, AVIF, JPEG XL, GIF, MP4, WebM, and
 CBZ/ZIP comic archives. A file you add twice, even under two

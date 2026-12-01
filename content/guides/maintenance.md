@@ -35,13 +35,14 @@ already had:
 **Unused tags** deletes the tags no image carries. The ones you gave an
 alias, an implication or a note stay unless you tick the box. **Reset
 tags** deletes every tag, alias and implication in the gallery, the
-ratings aside, so you can tag from scratch; export the gallery first if
-you might want them back. To empty a single category instead, use
+ratings aside, so you can tag from scratch; global tags stay, but come
+off every image. Export the gallery first if you might want them back.
+To empty a single category instead, use
 **Clean up** next to it on the Categories page.
 
 **You want disk space or memory back.** **Vacuum database** compacts
 the database file, and **Free memory** hands back the memory monbooru
-is holding, auto-tagger models included.
+is holding, the local worker's auto-tagger models included.
 
 To clean up duplicate files, use the relations tools; see
 [Relations](relations/index.md#cleaning-up-duplicates).

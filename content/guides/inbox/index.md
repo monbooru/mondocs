@@ -15,9 +15,15 @@ The inbox is a search, `inbox:true`, so every filter and sort
 works on it. `inbox:false` is the archive.
 
 Press `i` on an image's page to move it between inbox and archive, or
-tick a batch of thumbnails and do them all from the batch bar. To add
-files from the browser, drop them on the drop zone at the top of the
-inbox.
+tick a batch of thumbnails and do them all from the batch bar.
+
+## Uploading
+
+To add files from the browser, drop them on the drop zone at the top
+of the inbox and press **[Upload]**. **Folder** picks where they go.
+Left empty, they land in the folder set in **Settings -> General ->
+Where received files go**, or at the top of the gallery. The folder
+stays filled in for your next batch.
 
 ## Batches
 

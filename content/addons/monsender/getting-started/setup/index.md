@@ -17,8 +17,8 @@ something like `http://192.168.1.20:8456` on your network. Plain
 ## 2. Connect to monloader
 
 Click **connect to monloader**. Then open monloader in another tab, go
-to **Settings -> Pairing**, and approve the request in the **Monsender
-extension** block.
+to **Settings -> Pairing**, and approve the request in the **Apps**
+block.
 
 ![The pairing request waiting in monloader](approve-request.webp)
 

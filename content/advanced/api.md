@@ -34,8 +34,11 @@ curl -H "Authorization: Bearer <token>" \
 Requests go to the active gallery. Add `?gallery=<name>` or an
 `X-Monbooru-Gallery` header to talk to another one.
 
-Tokens for monloader and plugins are made by
-[pairing](../addons/pairing.md) rather than by hand.
+Tokens for monloader, workers and plugins are made by
+[pairing](../addons/pairing.md) rather than by hand, and revoking one
+removes its pairing. The
+[Danbooru compatible endpoint](../guides/booru-clients/index.md) makes a
+read-only token of its own; revoking it removes the endpoint.
 
 ## Calling it from a web page
 
@@ -78,7 +81,9 @@ Everything else goes through the REST API with the token you're
 issued. Pairing is a few calls: `POST /api/v1/pair/request` with your
 name, address, the permissions you need and your buttons, then poll
 `/api/v1/pair/status` until the user approves, and keep the token it
-returns. Ask for `read` and `write`, and for `delete` only if your
+returns. At start, `POST /api/v1/pair/check` with that token answers
+200 while the pairing holds and 401 once it's gone, so you know to
+offer again. Ask for `read` and `write`, and for `delete` only if your
 plugin really deletes images. Changing your buttons in a later release
 means offering again: the user approves a request marked **re-pair**.
 

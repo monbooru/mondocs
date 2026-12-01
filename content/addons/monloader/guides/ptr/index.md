@@ -83,9 +83,9 @@ happens to the tags the PTR answers, the way
   while online lookups still run. The global blacklist does not apply
   here.
 
-Categories unchecked in **Settings -> Rules** are dropped here too.
-All of this only changes what comes in: contributing back keeps the
-PTR's own spellings.
+The tag rules in **Settings -> Rules** apply here too, and the
+categories unchecked there are dropped. All of this only changes what
+comes in: contributing back keeps the PTR's own spellings.
 
 ## Contributing back
 

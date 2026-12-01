@@ -19,10 +19,9 @@ started it. Open `http://localhost:8456`.
 
 ## 2. Pair monloader with monbooru
 
-In monloader's **Settings**, click **Connect to monbooru** under
-**Pairing**, then approve the request in monbooru under
-**Settings -> Plugins**. Downloads go to monbooru's active gallery
-unless you pick another **Default gallery** in monloader.
+monloader asks monbooru to pair as it starts. A new monbooru approves
+it on its own for its first ten minutes; otherwise approve the request
+in monbooru under **Settings -> Plugins**.
 [Pairing with monbooru](monloader/getting-started/pairing/index.md)
 has the steps with pictures.
 

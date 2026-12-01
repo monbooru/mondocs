@@ -62,3 +62,20 @@ says which rule goes where.
 A tag's own page draws **Where this tag comes from**: every source that
 can bring the tag, and where a rule stops it on the way. Click a box to
 open the place that step is edited.
+
+## Global tags
+
+Each gallery keeps its own tags, so an alias or an implication declared
+in one does nothing in the others. A global tag is the same tag in
+every gallery: same name, category, aliases, implied tags and note,
+while its images and counts stay per gallery. Make `hakurei_reimu`
+global and its alias `reimu_hakurei` and the implied `touhou` hold in
+every gallery; a rename or a new alias made in one reaches the others a
+moment later.
+
+Select tags on the Tags page and use **Make global...**.
+
+**Make local** on a global tag's page stops sharing it: every gallery
+keeps the tag as it is, and you edit them apart from then on.
+
+A gallery you add later starts with every global tag.

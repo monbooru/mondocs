@@ -13,8 +13,8 @@ a token under **Settings -> Authentication**. Each token has a name,
 can be revoked on its own, and its secret is shown once. Its
 permissions are `read` (see the queue, jobs and sites) and `write` (add
 URLs, manage jobs); a call it isn't allowed to make gets
-`403 insufficient_scope`. Tokens made by [pairing](../pairing.md) are
-managed by removing the pairing.
+`403 insufficient_scope`. Revoking a token made by
+[pairing](../pairing.md) removes that pairing too.
 
 ```bash
 curl -H "Authorization: Bearer <token>" \
@@ -112,4 +112,4 @@ dialog gives you the file, without your credentials.
 | `needs_tags` | for a generic site: ask gallery-dl for per-category tags (one more request per post) |
 | `has_notes` | for a generic site: ask gallery-dl for note boxes |
 | `options` | gallery-dl options for the site; shared, so never secrets |
-| `tag_rules` | per-tag fixes: `""` drops the tag, a name renames it, `category:name` moves it |
+| `tag_rules` | per-tag fixes: `""` drops the tag, a name renames it, `category:name` moves it; one `*` in a key matches any text, put back by a `*` in the value |

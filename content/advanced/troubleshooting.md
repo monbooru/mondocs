@@ -22,14 +22,38 @@ once against the same folders, then start the current one again.
 
 Run **Settings -> Maintenance -> Rebuild thumbnails**. Videos, AVIF,
 JPEG XL and the animated preview of a GIF need ffmpeg, which comes
-with the Docker image and the bundled downloads. If you installed your
-own, restart monbooru so it finds it (JPEG XL needs a build with
-libjxl).
+with every download and Docker image. If you installed your own,
+restart monbooru so it finds it (JPEG XL needs a build with libjxl).
 
 The bundled ffmpeg is a small build that only covers the formats
 monbooru supports. If one of your videos uses a codec it refuses and
 you have a full ffmpeg installed, delete `ffmpeg` and `ffprobe` from
 the monbooru folder and it uses yours instead.
+
+## A GPU provider won't turn on
+
+Auto-tagging fails once a worker is set to a provider it can't load,
+and the worker's log has ONNX Runtime's own message; for the local
+worker, that's in monbooru's log, on the lines that start with
+`local worker:`.
+
+Check the runtime first: the one that comes with the downloads has no
+`cuda` or `tensorrt` provider, so follow
+[Running on a GPU](auto-tagger.md#running-on-a-gpu).
+
+If you did, a library the provider needs is missing. On Linux the
+message names it. On Windows it only says *LoadLibrary failed with
+error 126*: open the provider's DLL in
+[Dependencies](https://github.com/lucasg/Dependencies) to see which
+DLL it can't find, copy that one next to `monworker` and restart.
+
+## Settings -> Auto-Tagger says "No worker."
+
+No worker is on: press **Enable** on the `local` row. No `local` row,
+or one reading `not found`, means no
+monworker sits next to monbooru or on the `PATH`, as with the lite
+downloads and `latest-lite`: put one there, or pair a worker on
+another machine. See [Workers](workers.md).
 
 ## New files don't show up
 

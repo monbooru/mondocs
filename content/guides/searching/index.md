@@ -28,6 +28,15 @@ specific: `character:saber` finds the character, not the general tag.
 Ratings search like tags: `rating:general` finds the images rated
 general. Add `-rating:explicit` to keep a search safe.
 
+## Grouping with parentheses
+
+AND comes before OR, so `cat OR dog beach` finds cats, plus dogs at
+the beach. To get cats and dogs at the beach, group the OR:
+`( cat OR dog ) beach`. A minus in front of a group leaves out
+everything in it, `-( sketch OR lineart )`, and groups can sit inside
+each other. Put a space on both sides of each parenthesis:
+`(cat OR dog)` looks for the tags `(cat` and `dog)`.
+
 ## Filters
 
 A filter looks like `key:value` and searches something other than
@@ -82,9 +91,12 @@ The menu and the arrow after the search bar set the order. The shuffle
 button next to them (`R`) puts the results in random order and keeps
 the same shuffle as you turn pages.
 
-The play button at the end of the search controls (`w`) plays the
-search as a slideshow, or only the images you've ticked. On an image's
-page, the same button plays on through the search from that image.
+The play button at the end of the search controls (`v`) opens the
+viewer on the search, or only on the images you've ticked: scroll or
+pinch to zoom, drag to pan, and the arrows step through. Its slideshow
+button, or `s`, plays them one after the other. On an image's page,
+the same button, or a click on the picture, opens the viewer there,
+with the search you came from behind the arrows.
 
 To keep a search around, run it and press **Save search** beside the
 search bar. Saved searches show in the sidebar, one list per gallery.

@@ -44,8 +44,8 @@ from gallery-dl's data. If it's wrong, fix it on the site's
 
 **Edit** on a site's row opens its settings. There you can:
 
-- send the site's downloads to a particular **gallery** instead of the
-  default one;
+- send the site's downloads to a
+  [gallery and folder of their own](#where-downloads-go);
 - enter its **credentials**, which are never shown back once saved;
 - fix how its tags and ratings are read, on the **profile** and
   **tags** tabs (see [Metadata mapping](../mapping/index.md#editing-a-sites-profile));
@@ -56,6 +56,13 @@ from gallery-dl's data. If it's wrong, fix it on the site's
 
 **Test** tries the site with your credentials and tells you whether it
 works, needs a login, or is blocked by a captcha.
+
+## Where downloads go
+
+Downloads land in the **Default gallery** under **Settings ->
+Monbooru** and the **Default folder** under **Settings -> Downloads**.
+Left empty, those are monbooru's active gallery and its default upload folder. A site's **Gallery** and **Folder**, on its
+**general** tab, override them for a given site.
 
 ## Cookies
 

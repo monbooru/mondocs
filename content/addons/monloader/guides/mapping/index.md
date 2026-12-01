@@ -104,13 +104,21 @@ next download.
   different monbooru category, your own included, or drops it.
 - **Tag rules** fix single tags: rename a misspelled one, move it to
   another category, your own or general included, with a `category:` prefix, or
-  leave the replacement empty to drop it.
+  leave the replacement empty to drop it. One `*` in the tag matches
+  any text, and a `*` in the replacement puts it back: `*_(va)` ->
+  `va:*` turns `soandso_(va)` into `soandso` in your `va` category.
 - Setting the **MD5 search template** lets the site take part in
   [reverse lookup](../lookup/index.md).
 
 The **export** tab gives you your profile, ready to share. If a fix is
 worth having for everyone, see
 [site profiles](../../development.md#site-profiles).
+
+## Global tag rules
+
+A fix you want for every site, such as dropping a watermark tag, goes
+under **Tag rules** at the top of **Settings -> Rules**. These rules
+take the same form as a site's. A site's own rule for the same tag wins.
 
 ## What applies when
 
@@ -125,6 +133,7 @@ gallery's own on arrival. Each step lives where it applies.
 | the same, on one site | **Category map**, set to drop | that site |
 | keep the posts, drop one tag | **Tag rules**, empty replacement | that site |
 | rename a tag or move it to another category | **Tag rules** | that site |
+| drop, rename or move a tag on every site | **Tag rules** in **Settings -> Rules** | every site and the PTR |
 | drop a label one auto-tagger keeps getting wrong | **Configure -> mappings** on the tagger, in monbooru | that tagger |
 | keep a name out of the gallery, whatever brings it | **Reject tags** on monbooru's Tags page | the gallery |
 | rename a tag for everyone, whatever brings it | an **alias** on monbooru's Tags page | the gallery |

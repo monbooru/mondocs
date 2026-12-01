@@ -23,7 +23,8 @@ theme        = ""                        # dark, light, legacy-dark, legacy-ligh
 api_url         = "http://monbooru:8455" # where monloader reaches monbooru
 api_token       = ""                     # written by pairing
 web_url         = ""                     # monbooru's address as your browser sees
-                                         # it, for links; empty = no links
+                                         # it, for links; empty = api_url when both
+                                         # apps run on this machine, else no links
 default_gallery = ""                     # empty = monbooru's active gallery
 paused          = false                  # set by the footer light's pause
 
@@ -35,6 +36,7 @@ success_retention_days = 3               # clear succeeded jobs after this many 
 history_retention_days = 14              # clear every other finished job after this many days; 0 = never
 
 [tags]
+rules           = {}                     # tag rules for every site and the PTR, after a site's own
 drop_categories = []                     # monbooru categories left out of every push
 blacklist       = []                     # a post matching any of these rules is skipped before download
 
@@ -89,6 +91,7 @@ user_id      = ""
 username     = ""
 password     = ""
 gallery      = ""                        # monbooru gallery; empty = default_gallery
+folder       = ""                        # subfolder in the gallery; empty = default_folder
 label        = ""                        # source label; empty = the site name
 cookies      = ""                        # path to a cookies file; the paste box writes one into cookies_dir
 user_agent   = ""                        # text or +firefox, +chrome, +gallery-dl; empty = the default
@@ -187,6 +190,11 @@ field for it in the Settings page.
 waiting for a monloader update, and go back to the bundled version in
 one click. The installed copy is kept with monloader's own files, so
 it survives updates.
+
+To try a fix before gallery-dl releases it, type `nightly` in
+**Install a release** for the newest nightly build, or a nightly's date
+such as `2026.11.12` for that one. Nightly builds exist only for Linux on
+x86-64 and for Windows.
 
 The same section has a box for raw gallery-dl configuration: a JSON
 object merged into the `gallery-dl.json` monloader writes, with your

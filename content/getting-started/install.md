@@ -21,10 +21,18 @@ program and end up in the same place, a web page at
 | `/gallery` | your images |
 | `/data` | the database and thumbnails |
 | `/config` | `monbooru.toml`, themes and plugins |
-| `/models` | auto-tagger models |
+| `/models` | the local worker's auto-tagger models |
 
 Keep `/data` on a persistent volume: it holds everything monbooru
 knows about your files.
+
+The compose file uses `ghcr.io/monbooru/monbooru:latest`. Change the
+tag to choose where auto-tagging runs: `latest` on the CPU,
+`latest-cuda` on an NVIDIA GPU, `latest-openvino` on an Intel GPU,
+`latest-lite` with no worker, for no auto-tagging or a worker on
+another machine.
+See [Running on a GPU](../advanced/auto-tagger.md#running-on-a-gpu) for the setup, and [Auto-tagger](../guides/auto-tagger/index.md#turning-it-on)
+for how to turn it on.
 
 The compose file only answers on the machine it runs on. To open
 monbooru from another device, see
@@ -61,9 +69,8 @@ monbooru/            the folder you unpacked
 ```
 
 Move the folder or copy it to a USB stick and it keeps working. Delete
-it and monbooru is gone. To upgrade, replace the program file (and the
-bundled tools, if you took the bundled download) and leave the rest
-alone.
+it and monbooru is gone. To upgrade, replace the program and any tools
+next to it, and leave the rest alone.
 
 Each build comes in two flavours:
 
@@ -78,10 +85,9 @@ If you'd rather have monbooru in your applications menu and
 uninstall it the normal way, take one of these instead. Each opens the
 same setup page on first run.
 
-- Windows: the installer.
-- Linux: an AppImage, or a Flatpak.
-- Arch Linux: `monbooru` in the AUR. Install `onnxruntime` and
-  `ffmpeg` alongside it for auto-tagging and video thumbnails.
+- Windows: the installer, lite or bundled like the portable builds.
+- Linux: an AppImage, or a Flatpak (x86-64 only). Both carry
+  monworker.
 
 Every release also has a `SHA256SUMS` file if you want to check your
 download.

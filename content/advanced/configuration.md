@@ -35,6 +35,7 @@ setup_done      = false          # first-run setup page, desktop installs only
 [[galleries]]                    # one block per gallery
 name         = "default"
 gallery_path = "/gallery"        # the folder holding your images
+# booru = true is written by Settings -> Authentication, Danbooru compatible endpoint
 
 [server]
 bind_address  = "127.0.0.1:8455"          # the containers set 0.0.0.0:8455 instead
@@ -67,9 +68,12 @@ ignore                = ["@eaDir", "#recycle", "#snapshot", "@Recycle", ".@__thu
                          ".stversions", ".thumbnails", "._*"]   # never indexed
 
 [tagger]
-execution_provider         = "cpu"   # see Auto-tagger: GPU and models
-parallel                   = 4       # images tagged in parallel
-idle_release_after_minutes = 15      # unload idle models; 0 = right after each run
+local_worker               = false   # run the monworker next to monbooru or on the PATH
+execution_provider         = "cpu"   # the local worker's; see Auto-tagger: GPU and models
+parallel                   = 4       # images the local worker tags at once
+cpu_threads                = 0       # cores the local worker's models use; 0 = every core
+prepare_parallel           = 0       # images monbooru prepares at once; 0 = auto
+idle_release_after_minutes = 15      # the local worker unloads idle models; 0 = half a minute
 
 [tagger.aggregation]
 min_hit_fraction = 0.05          # see Auto-tagger: GPU and models
@@ -82,8 +86,8 @@ category_thresholds  = { character = 0.85 }  # optional threshold per category
 per_category_top_k   = { general = 25 }      # optional cap on tags per category; 0 = no cap
 disabled_categories  = ["meta"]              # optional, categories it never tags
 galleries            = ["default"]           # optional; missing = every gallery, [] = none
-model_file           = "model.onnx"          # optional; default model.onnx
-tags_file            = "tags.csv"            # optional; default tags.csv (or tags.txt)
+
+# [[worker]] blocks are written by pairing and by Add a worker, see Workers
 
 [auth]
 enable_password       = false    # see Password below
@@ -113,6 +117,11 @@ lookup_booru        = false
 [schedule.galleries]             # optional: limit an action to some galleries
 lookup_booru        = ["anime"]  # unlisted actions run on every gallery; [] = none
 
+[schedule.autotag]               # optional: narrow the nightly auto-tag
+workers    = ["gpu-box"]         # only these workers; absent = any
+taggers    = ["wd-swinv2"]       # only these taggers; absent = every enabled one
+max_images = 500                 # at most this many images per gallery a run; absent = no limit
+
 [relations]
 default_distance      = 4        # how alike two pictures must be to pair (0-12)
 default_session_order = "smallest_distance_first"  # or largest_file_first / random
@@ -124,6 +133,18 @@ tag_pair_threshold    = 0.85     # how strong that tag match must be (0.7-1)
 [desktop]
 tray = true                      # tray icon, desktop builds only
 ```
+
+## Where to put the data folder
+
+The data folder (`data_path`) holds every gallery's database and
+thumbnails, the files monbooru reads most while you browse. Put it on
+the fastest local disk you have; it stays at a few tens of GB even for
+a very large library. The images can live anywhere, on another disk or
+a network share, so monbooru can run on a different machine from the
+one that holds them. The watcher doesn't see files added from the
+other side of a network share: those come in with the next sync, which
+the nightly run does by default. Files sent by monloader or the API
+come in right away.
 
 ## Environment variables
 
@@ -144,6 +165,7 @@ value, and Settings shows the key greyed out with the variable's name.
 | `MONBOORU_GALLERY_MAX_FILE_SIZE_MB` | `gallery.max_file_size_mb` |
 | `MONBOORU_GALLERY_AUTO_META_TAGS` | `gallery.auto_meta_tags` |
 | `MONBOORU_TAGGER_EXECUTION_PROVIDER` | `tagger.execution_provider` |
+| `MONBOORU_TAGGER_LOCAL_WORKER` | `tagger.local_worker` |
 | `MONBOORU_AUTH_ENABLE_PASSWORD` | `auth.enable_password` |
 | `MONBOORU_AUTH_PASSWORD_HASH` | `auth.password_hash` |
 | `MONBOORU_AUTH_SESSION_LIFETIME_DAYS` | `auth.session_lifetime_days` |
@@ -160,7 +182,8 @@ Two more aren't tied to a key:
   Set it if you build your own image around those paths.
 
 The auto-tagger's own variables are on
-[Auto-tagger: GPU and models](auto-tagger.md).
+[Auto-tagger: GPU and models](auto-tagger.md), and monworker's on
+[Workers](workers.md#monworkers-settings).
 
 ## Log levels
 

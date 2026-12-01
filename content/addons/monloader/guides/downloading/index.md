@@ -5,8 +5,9 @@ weight: 10
 
 Paste a URL into the add bar and press Enter: a single post, a pool, a
 tag search, an artist page, a manga, or a direct link to an image.
-Anything gallery-dl understands works. You can also send pages
-straight from your browser with the
+Anything gallery-dl understands works. To queue several at once,
+paste a whole list of URLs or md5s, one per line or separated by
+spaces. You can also send pages straight from your browser with the
 [monsender extension](../../../monsender/guides/sending.md).
 
 ![The queue with a re-submitted post, a capped tag search, and a pool](queue.webp)
@@ -63,6 +64,9 @@ Watch a tag search or an artist page and monloader checks it again on a
 schedule, so new posts keep landing in monbooru without you pasting the
 URL again. Click **Watch** on a finished search in the queue, or paste
 the URL on the **Watched** page and pick how often to check it.
+
+**Tags** on a watch's row adds the tags to every
+post it downloads.
 
 ## Retrying
 

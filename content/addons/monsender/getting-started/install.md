@@ -15,18 +15,9 @@ Firefox keeps it up to date.
 
 ## Chrome
 
-There's no Chrome Web Store listing. Instead, each release has a Chrome
-build:
-
-1. Download `monsender-chrome-v<version>.zip` from the
-   [releases page](https://github.com/monbooru/monsender/releases) and
-   unzip it somewhere it can stay.
-2. Open `chrome://extensions` and switch on **Developer mode** (top
-   right).
-3. Click **Load unpacked** and pick the unzipped folder.
-
-To update, unzip the next release over the same folder and press the
-reload arrow on the extension's card.
+Install it from the
+[Chrome Web Store](https://chromewebstore.google.com/detail/monsender/jhiaelblkhpfbmaijnlbmhpcjhghnack).
+Chrome keeps it up to date.
 
 ## What it's allowed to do
 

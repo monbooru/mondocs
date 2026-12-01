@@ -22,6 +22,15 @@ What you send decides what arrives in monbooru:
 When you have the choice, send the post page. Which sites monloader
 knows is covered in [Sites and credentials](../../monloader/guides/sites/index.md).
 
+## Choosing where it lands
+
+The row under the page address picks the monbooru gallery and folder
+a send goes to. Left empty, the send goes where monloader would put
+it (see
+[Where downloads go](../../monloader/guides/sites/index.md#where-downloads-go)).
+A pick holds for every send, whichever way you send, until you empty
+the field.
+
 ## The toolbar button
 
 **send page** works on any web page, labelled or not: monloader makes

@@ -38,8 +38,9 @@ The **Categories** page lets you recolour categories, add your own and
 change their order: drag a row to move its group of tags up or down on
 the image page and in the gallery sidebar.
 
-To fold spellings together or keep a name out for good, see
-[Cleaning up tags](../tag-cleanup/index.md).
+To fold spellings together, keep a name out for good or
+[share a tag with your other galleries](../tag-cleanup/index.md#global-tags),
+see [Cleaning up tags](../tag-cleanup/index.md).
 
 ## Ratings and the SFW ceiling
 
