@@ -32,7 +32,9 @@ class OpenIssue(unittest.TestCase):
         self.assertEqual(column(issue(1, "needs info")), "Proposed")
         self.assertEqual(column(issue(1, "accepted")), "Accepted")
         self.assertEqual(column(issue(1, "accepted", "help wanted")), "Help wanted")
-        self.assertEqual(column(issue(1, "accepted", "help wanted", "postponed")), "Accepted")
+        self.assertEqual(column(issue(1, "on hold")), "On hold")
+        self.assertEqual(column(issue(1, "accepted", "help wanted", "on hold")), "On hold")
+        self.assertEqual(column(issue(1, "accepted", "on hold", "ready for main")), "Ready for main")
         self.assertEqual(column(issue(1, "accepted", "ready for dev")), "Ready for dev")
         self.assertEqual(column(issue(1, "accepted", "ready for dev", "ready for main")), "Ready for main")
 
@@ -42,6 +44,7 @@ class OpenIssue(unittest.TestCase):
 
     def test_open_pull_request_puts_it_in_review(self):
         self.assertEqual(column(issue(1, "accepted", "help wanted"), pull(2, issues=[1])), "In review")
+        self.assertEqual(column(issue(1, "accepted", "on hold"), pull(2, issues=[1])), "In review")
         self.assertEqual(column(issue(1, "ready for dev"), pull(2, issues=[1])), "Ready for dev")
 
     def test_merged_pull_request_puts_it_on_ready_for_main(self):

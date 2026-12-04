@@ -15,7 +15,7 @@ import urllib.request
 
 ORG = "monbooru"
 REPOS = ("monbooru", "monloader", "monsender")
-COLUMNS = ("Proposed", "Accepted", "Help wanted", "In review",
+COLUMNS = ("Proposed", "On hold", "Accepted", "Help wanted", "In review",
            "Ready for dev", "Ready for main", "Released")
 KEEP = datetime.timedelta(days=14)
 
@@ -136,8 +136,8 @@ def columns(cards, released, now):
             return "Ready for dev"
         if live:
             return "In review"
-        if "postponed" in labels:
-            return "Accepted"
+        if "on hold" in labels:
+            return "On hold"
         if "help wanted" in labels:
             return "Help wanted"
         if "accepted" in labels:
