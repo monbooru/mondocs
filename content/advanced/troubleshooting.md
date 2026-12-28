@@ -32,28 +32,35 @@ the monbooru folder and it uses yours instead.
 
 ## A GPU provider won't turn on
 
-Auto-tagging fails once a worker is set to a provider it can't load,
-and the worker's log has ONNX Runtime's own message; for the local
-worker, that's in monbooru's log, on the lines that start with
-`local worker:`.
+**Settings -> Workers** greys out a provider the local worker has no
+ONNX Runtime library for, and hovering it says what's missing. The
+runtime that comes with the downloads has no `cuda` or `tensorrt`
+provider: follow [Running on a GPU](workers.md#running-on-a-gpu).
 
-Check the runtime first: the one that comes with the downloads has no
-`cuda` or `tensorrt` provider, so follow
-[Running on a GPU](auto-tagger.md#running-on-a-gpu).
+A provider you can pick can still fail once tagging starts, and a
+worker on another machine only fails then. The worker's log has ONNX
+Runtime's own message; for the local worker, that's in monbooru's log,
+on the lines that start with `local worker:`.
 
-If you did, a library the provider needs is missing. On Linux the
-message names it. On Windows it only says *LoadLibrary failed with
+The message means a library the provider needs is missing. On Linux
+it names the library. On Windows it only says *LoadLibrary failed with
 error 126*: open the provider's DLL in
 [Dependencies](https://github.com/lucasg/Dependencies) to see which
 DLL it can't find, copy that one next to `monworker` and restart.
 
-## Settings -> Auto-Tagger says "No worker."
+If the log has `child terminated` instead, a library ended the worker's
+inference process, and the line above is that library's. cuDNN does
+this on Windows: it is several DLLs, Dependencies only shows the first,
+and it ends the process when it can't find another. Copy every DLL of
+cuDNN's folder next to `monworker`.
 
-No worker is on: press **Enable** on the `local` row. No `local` row,
-or one reading `not found`, means no
-monworker sits next to monbooru or on the `PATH`, as with the lite
-downloads and `latest-lite`: put one there, or pair a worker on
-another machine. See [Workers](workers.md).
+## Settings -> Models says "No worker to tag with."
+
+No worker is on: press **Enable** on the `local` row under
+**Settings -> Workers**. No `local` row there, or one reading
+`not found`, means no monworker sits next to monbooru or on the
+`PATH`, as with the lite downloads and `latest-lite`: put one there,
+or pair a worker on another machine. See [Workers](workers.md).
 
 ## New files don't show up
 
@@ -74,7 +81,7 @@ container, and restart. If raising it changes nothing, raise
 The file belongs to another user. Make it writable for the user
 monbooru runs as. On Docker, check that the `CHOWN` and `DAC_OVERRIDE`
 capabilities are still there; see
-[Docker details](configuration.md#docker-details).
+[Docker details](server.md#docker-details).
 
 ## Locked out of the login
 
@@ -84,4 +91,4 @@ again. Wait a few minutes, or restart monbooru.
 ## The API answers 503 api_disabled
 
 No API token exists yet. Create one under
-**Settings -> Authentication**; see [API and plugins](api.md).
+**Settings -> Authentication**; see [API](api.md).

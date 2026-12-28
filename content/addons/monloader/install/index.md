@@ -1,6 +1,10 @@
 ---
 title: Install
 weight: 10
+aliases:
+  - /addons/monloader/getting-started/index.html
+  - /addons/monloader/getting-started/install.html
+  - /addons/monloader/getting-started/pairing.html
 ---
 
 monloader needs a monbooru to send downloads to, and nothing else. It
@@ -34,10 +38,10 @@ already; the **bundled** one brings its own.
 
 ## Installed
 
-On Windows there's an installer; on Linux, an AppImage, an AUR package
-and a Flatpak. They keep their files here:
+On Windows there's an installer; on Linux, an AppImage and a Flatpak.
+They keep their files here:
 
-| | Linux (AppImage, AUR) | Windows |
+| | Linux (AppImage) | Windows |
 |---|---|---|
 | Settings and site profiles | `~/.config/monloader` | `%AppData%\monloader` |
 | Queue, cookies and gallery-dl's files | `~/.local/share/monloader` | `%LocalAppData%\monloader` |
@@ -52,16 +56,29 @@ A Flatpak keeps all of it under
 The portable and installed builds open a browser on a short setup page
 the first time they start. Under **Connect to monbooru**, check the
 **monbooru API URL**; the default fits a monbooru on the same computer.
-If monbooru is already running, tick **Pair with monbooru** and
-approve the request in monbooru under **Settings -> Plugins**, unless
-it's [approved automatically](../../pairing.md#pairing-without-a-click).
+If monbooru is already running, tick **Pair with monbooru**.
 Under **Who can open monloader?**, pick **Other devices on the LAN
 too** if monsender will send from a browser on another device; **Only
 this computer** keeps monloader to this machine.
 
-## Next
+## Pair it with monbooru
 
-[Pair it with monbooru](pairing/index.md), pick the gallery downloads
-go to, then paste a URL into the add bar on the home page. The
+1. If the setup page didn't ask already, check the **API URL** under
+   **Settings -> Monbooru**, then click **Connect to monbooru** under
+   **Pairing**. The default address is right with monbooru's compose
+   file, or on the same computer.
+2. In monbooru, approve the request under **Settings -> Plugins**,
+   unless it's
+   [approved automatically](../../pairing.md#pairing-without-a-click).
+
+   ![The pairing request waiting for approval in monbooru](approve-request.webp)
+
+3. Back in monloader, downloads go to monbooru's active gallery. To send
+   them elsewhere, pick a **Default gallery** and click **Save**.
+
+   ![monloader's monbooru and pairing sections once paired](settings-monbooru.webp)
+
+Then paste a URL into the add bar on the home page; the
 [downloading guide](../guides/downloading/index.md) explains what
-happens next.
+happens next. To send pages from your browser, add
+[monsender](../../monsender/install/index.md).

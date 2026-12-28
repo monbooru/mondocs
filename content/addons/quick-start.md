@@ -7,7 +7,7 @@ This page adds monloader (downloads and lookups) and the monsender
 browser extension to a monbooru you already run. It assumes the
 Docker setup from [Install](../getting-started/install.md); with the
 desktop downloads, install monloader from its
-[install page](monloader/getting-started/install.md) instead, whose
+[install page](monloader/install/index.md) instead, whose
 setup page offers to pair it with monbooru, then continue from step 2
 or 3.
 
@@ -22,7 +22,7 @@ started it. Open `http://localhost:8456`.
 monloader asks monbooru to pair as it starts. A new monbooru approves
 it on its own for its first ten minutes; otherwise approve the request
 in monbooru under **Settings -> Plugins**.
-[Pairing with monbooru](monloader/getting-started/pairing/index.md)
+[Pairing with monbooru](monloader/install/index.md#pair-it-with-monbooru)
 has the steps with pictures.
 
 To try it, paste the URL of a booru post into monloader's add bar. A
@@ -30,11 +30,10 @@ moment later the image is in monbooru, with its tags.
 
 ## 3. Add the browser extension
 
-[Install monsender](monsender/getting-started/install.md) in Firefox
-or Chrome. In its options, set the URL to `http://localhost:8456`,
-click **connect to monloader**, and approve the request in monloader
-under **Settings -> Pairing**.
-[Setup](monsender/getting-started/setup/index.md) has the details.
+[Install monsender](monsender/install/index.md) in Firefox or Chrome. In
+its options, set the URL to `http://localhost:8456`, click **connect to
+monloader**, and approve the request in monloader under
+**Settings -> Pairing**.
 
 The compose file only publishes monloader's port on the machine
 itself. To send from a browser on another device, change its `ports:`

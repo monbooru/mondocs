@@ -20,7 +20,7 @@ how two images are related, and monbooru helps you find the pairs.
 Marking a pair **Not related** stops monbooru from suggesting it
 again.
 
-To declare a relation yourself, use **Add a relation** on an image's
+To declare a relation yourself, use **[add a relation]** on an image's
 page. When monloader downloads a booru post that names a parent post,
 the two are linked as a derivative once both are in your gallery.
 
@@ -68,8 +68,8 @@ over first.
 
 **Relations -> Browse relations** lists everything you declared, one
 tab per kind, **Not related** included. From there you can unlink a
-pair, break up a group, or send a pair back to a session with **Review
-again** when you change your mind.
+pair, break up a group, or send a pair back to a session with
+**[review again]** when you change your mind.
 
 ## Cleaning up duplicates
 

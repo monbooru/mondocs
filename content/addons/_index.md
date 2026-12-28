@@ -16,8 +16,12 @@ it stay hidden until the two are connected.
 monloader: one click sends the post you're looking at, and it lands in
 monbooru with its tags.
 
-**[Plugins](plugins.md)** are the same idea opened up to anyone: small
-programs that add a few buttons to monbooru.
+**[Plugins](plugins.md)** are small programs anyone can write, which
+add buttons, panels and pages to monbooru.
+
+The **[registry](registry/index.md)** is where users share rule sets,
+site profiles, themes, auto-tagger models and plugins. monloader
+installs from it.
 
 The apps connect by [pairing](pairing.md): one asks, you approve once
 in the other, and they set up access between themselves. The

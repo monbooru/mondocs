@@ -7,7 +7,9 @@ Paste a URL into the add bar and press Enter: a single post, a pool, a
 tag search, an artist page, a manga, or a direct link to an image.
 Anything gallery-dl understands works. To queue several at once,
 paste a whole list of URLs or md5s, one per line or separated by
-spaces. You can also send pages straight from your browser with the
+spaces; an md5 brings in the post that has that file (see
+[Reverse lookup](../lookup/index.md)). You can also send pages straight
+from your browser with the
 [monsender extension](../../../monsender/guides/sending.md).
 
 ![The queue with a re-submitted post, a capped tag search, and a pool](queue.webp)
@@ -30,7 +32,7 @@ Every post in a job ends with one of these:
 | `replaced` | an [upgrade](../../../../guides/lookup/index.md#running-lookups-from-monbooru) swapped in a better file |
 | already fetched (`skipped_archive`) | downloaded before, so not again |
 | file type not supported (`skipped_unsupported`) | a file type monbooru doesn't take (audio, a document...) |
-| blacklisted (`skipped_blacklist`) | it matched one of your blacklist rules, named beside it |
+| blacklisted (`skipped_blacklist`) | it matched one of your [skip post rules](../rules/index.md#skipping-posts-by-tag), named beside it |
 | `failed` | something went wrong; the row says what |
 
 A failed item says why in plain words, and hovering it shows the error
@@ -39,15 +41,6 @@ code; the codes are listed in
 
 If a search comes back shorter than the site shows, the missing posts
 probably need a login: [add yours](../sites/index.md).
-
-## Skipping posts by tag
-
-You can skip posts that contain certain tags. List their tags under
-**Blacklist** in **Settings -> Rules**, one rule per line:
-`guro` skips any post carrying that tag, `furry -rating:general` skips furry
-posts unless they're rated general, and
-`*_(cosplay)` uses a wildcard. A list for just one site should go on the site's
-**tags** tab.
 
 ## Big searches
 
@@ -94,6 +87,11 @@ and shows you the log. Nothing is sent to monbooru.
 downloads: the one in progress finishes, then nothing new starts until
 you resume. Use it to line up a batch before letting it run.
 
+To refuse new downloads instead, click the green dot in the footer: it
+holds the link with monbooru until you click it again, and the jobs
+already in the queue carry on. monbooru's footer has the same switch for
+the other direction.
+
 ## Pools and manga
 
 - A **booru pool** comes in as a
@@ -103,8 +101,3 @@ you resume. Use it to line up a batch before letting it run.
   monbooru opens in its reader. If any page fails to download, the job
   fails rather than sending half a book.
 - A **manga title** with chapters becomes one archive per chapter.
-
-## Tagging by hash
-
-Paste a file's md5 into the add bar and monloader imports the post
-that has that file; see [Reverse lookup](../lookup/index.md).

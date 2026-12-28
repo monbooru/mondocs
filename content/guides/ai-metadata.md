@@ -8,8 +8,8 @@ was made inside the file: the prompt, the model, the seed, sometimes
 the whole workflow. monbooru reads all of it as images arrive, shows
 it on the image's page, and lets you search on it.
 
-It reads PNG, JPEG and WebP images. With ffmpeg installed, it also reads
-the MP4 and WebM videos ComfyUI saves. AVIF and JPEG XL files aren't read.
+It reads PNG, JPEG and WebP images, and the MP4 and WebM videos
+ComfyUI saves. AVIF and JPEG XL files aren't read.
 
 ## What you see
 

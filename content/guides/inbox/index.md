@@ -20,7 +20,7 @@ tick a batch of thumbnails and do them all from the batch bar.
 ## Uploading
 
 To add files from the browser, drop them on the drop zone at the top
-of the inbox and press **[Upload]**. **Folder** picks where they go.
+of the inbox and press **Upload**. **Folder** picks where they go.
 Left empty, they land in the folder set in **Settings -> General ->
 Where received files go**, or at the top of the gallery. The folder
 stays filled in for your next batch.
@@ -29,6 +29,6 @@ stays filled in for your next batch.
 
 When the inbox is sorted newest first, images are grouped by how they
 arrived: each upload is its own group, and files that showed up on
-disk are grouped by time. **[Select whole batch]** on a group's header
+disk are grouped by time. **Select whole batch** on a group's header
 ticks the whole group, even across pages, so you can tag or archive
 one download in a single go.

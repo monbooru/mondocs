@@ -13,17 +13,18 @@ There are three links:
 - monloader and monbooru: monloader asks, you approve in monbooru.
   monloader can then add images and tags to monbooru and update them
   (it can't delete any), and monbooru can ask monloader for lookups.
-  [Step by step](monloader/getting-started/pairing/index.md).
+  [Step by step](monloader/install/index.md#pair-it-with-monbooru).
 - monsender and monloader: the extension asks, you approve in
   monloader. The extension can then add URLs to monloader's queue.
-  [Step by step](monsender/getting-started/setup/index.md).
+  [Step by step](monsender/install/index.md#connect-it-to-monloader).
 - a worker and monbooru: a monworker on another machine asks, you
-  approve in monbooru under **Settings -> Auto-Tagger**. monbooru can
+  approve in monbooru under **Settings -> Workers**. monbooru can
   then send it images to tag; the worker can't read or change
   anything in monbooru. [Workers](../advanced/workers.md).
 
-[Plugins](plugins.md) pair with monbooru the same way and show up in
-the same list.
+A [plugin](plugins.md) that runs on its own (in Docker, say) pairs
+with monbooru the same way. One that monbooru runs from its `plugins/` folder doesn't
+pair: you approve it with **Enable**.
 
 ## Pairing without a click
 
@@ -48,5 +49,5 @@ computer. Plugins always wait for your click.
   monloader still lists the old pairing, revoke the **monsender
   (paired)** token under **Settings -> Authentication** there first.
 
-For scripts of your own, see [API and plugins](../advanced/api.md) and
+For scripts of your own, see [API](../advanced/api.md) and
 [monloader's API](monloader/development.md).

@@ -58,7 +58,9 @@ monbooru works fine on its own. Two optional companions add online capabilities:
 
 - **[monloader](addons/monloader/_index.md)** downloads posts from booru
   sites into your collection, tags included, and finds tags and
-  sources for images you already have.
+  sources for images you already have. It also installs the themes,
+  auto-tagger models and plugins people share in the
+  [registry](addons/registry/index.md).
 - **[monsender](addons/monsender/_index.md)** is a browser extension
   that sends the page you're looking at to monloader in one click.
 

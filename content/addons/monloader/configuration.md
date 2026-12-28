@@ -4,9 +4,10 @@ weight: 80
 ---
 
 monloader keeps its settings in `monloader.toml` (`/config/monloader.toml`
-in Docker) and writes it with defaults on first start. The Settings
-page edits almost all of it. The override tables and a few server keys
-are only in the file.
+in Docker) and writes it with defaults on first start. The Settings,
+Sites, Rules and Registry pages edit almost all of it.
+`[[tag_overrides]]`, `[[rating_overrides]]` and a few server keys are
+only in the file.
 
 ## monloader.toml
 
@@ -17,7 +18,7 @@ setup_done = false                       # first-run setup page, desktop install
 bind_address = "0.0.0.0:8456"
 base_url     = "http://localhost:8456"   # shown on the API docs page; set it to a domain you reach monloader by
 name         = ""                        # rename the UI; empty = monloader
-theme        = ""                        # dark, light, legacy-dark, legacy-light or a theme in themes/, see Look below; empty = dark
+theme        = ""                        # dark, light or a theme in themes/, see Look below; empty = dark
 
 [monbooru]
 api_url         = "http://monbooru:8455" # where monloader reaches monbooru
@@ -37,7 +38,7 @@ history_retention_days = 14              # clear every other finished job after 
 
 [tags]
 rules           = {}                     # tag rules for every site and the PTR, after a site's own
-drop_categories = []                     # monbooru categories left out of every push
+drop_categories = []                     # monbooru categories left out of every push; "*" = all of them
 blacklist       = []                     # a post matching any of these rules is skipped before download
 
 [gallerydl]
@@ -82,7 +83,7 @@ api_key = ""
 # url = "https://..."                    # only if the service moves
 
 [desktop]
-tray = true                              # tray icon, desktop builds only
+tray = true                              # tray icon, on Windows
 
 [[sites]]                                # one block per site you configured
 name         = "gelbooru"                # gallery-dl's name for the site
@@ -97,37 +98,40 @@ cookies      = ""                        # path to a cookies file; the paste box
 user_agent   = ""                        # text or +firefox, +chrome, +gallery-dl; empty = the default
 options      = ""                        # extra gallery-dl options, as JSON
 blacklist    = []                        # adds to [tags] blacklist for this site
+drop_categories = []                     # adds to [tags] drop_categories for this site
 lookup_order = 4                         # position in the lookup chain; 0 = not asked
-```
+listed       = true                      # keeps the site on the Sites page with nothing else set
 
-Sites edited on the profile tab are saved next to the config as
-`profiles/<site>.json`; see [development](development.md#site-profiles).
-
-## Override tables
-
-Three more tables, for corrections the profiles don't cover. An
-override wins over any profile and applies from the next download:
-
-```toml
-# send one site's tag category somewhere else
-[[tag_overrides]]
-site = "e621"
+[[tag_overrides]]                        # like a row of a site's Category map, and wins over it
+site = "e621"                            # the name of a [[sites]] block
 from = "species"
-to   = "general"
+to   = "general"                         # empty = drop
 
-# read one site's rating value differently
-[[rating_overrides]]
+[[rating_overrides]]                     # like a row of a site's Rating map, and wins over it
 site = "somebooru"
 from = "x"
 to   = "explicit"
 
-# the source label for a host no site covers (also in Settings)
-[[host_labels]]
+[[host_labels]]                          # the source label for a host no site covers
 host  = "static.example.org"
 label = "example"
+
+[registry]                               # see Registry; set with the page's Options
+check_on_open = true                     # read the registry when the page opens
+check_daily   = true                     # ask once a day whether a plugin was withdrawn
+install       = true                     # offer installs into monbooru
+hf_token      = ""                       # Hugging Face token, for gated models
+web_url       = ""                       # the registry's page; empty = github.com/monbooru/registry
+archive_url   = ""                       # where its archive is downloaded from; empty = GitHub's; only in the file
+credit        = ""                       # your GitHub login, kept from the last share
+
+# [[rule_sets]] blocks are written by the Rules and Registry pages
 ```
 
-`site` is gallery-dl's name for the site, the same as `[[sites]] name`.
+What you change in a site's profile is saved next to the config as
+`profiles/<site>.json`, with the site's rename and drop tag rules (see
+[development](development.md#site-profiles)). Your rule groups go in
+`groups.json` and the rule sets you added in `rules/`.
 
 ## Environment variables
 
@@ -174,7 +178,7 @@ it in the compose file instead.
 config use the container defaults shown above. Without it,
 `bind_address` starts as `127.0.0.1:8456`, `api_url` as
 `http://127.0.0.1:8455`, and the paths sit beside the config file, or
-in the folders listed on [Install](getting-started/install.md) for the
+in the folders listed on [Install](install/index.md) for the
 desktop builds.
 
 ## Pairing by hand
@@ -202,9 +206,22 @@ keys winning. It's the way to set any gallery-dl option monloader has
 no field for. Per-site options go in the site's own dialog instead
 (see [Sites and credentials](guides/sites/index.md)).
 
+That box is also how you load extractors of your own:
+
+```json
+{"extractor": {"module-sources": ["/config/extractors", null]}}
+```
+
+The `null` keeps gallery-dl's own extractors beside yours. The folder
+is read where monloader runs, so in Docker it has to be a path inside
+the container. Restart monloader for a new extractor to show in the
+Sites search.
+
 Downloads pass through a scratch folder and are deleted from it once
 monbooru has them. In Docker it doesn't need a volume; mount a `tmpfs`
-at `/work` if you'd like it in RAM.
+at `/work` if you'd like it in RAM. The models you install from the
+Registry are downloaded there too and kept for a week, so leave room
+for them.
 
 ## Password
 
@@ -223,9 +240,10 @@ Put the result in `auth.password_hash` and set
 ## Look
 
 `name` under `[server]` changes the name in the top bar and page
-titles. monloader takes the same theme folders as monbooru: put one in
-`themes/`, next to `monloader.toml`, and pick it under
-**Settings -> Themes** (`theme` holds the choice). A theme's logo, tab
+titles. monloader takes the same theme folders as monbooru: install
+one from the [Registry](../registry/index.md) page or put one in `themes/`,
+next to `monloader.toml`, and pick it under **Settings -> Themes**
+(`theme` holds the choice). A theme's logo, tab
 icon and drawings come with it. See
 [Themes](../../advanced/themes.md).
 

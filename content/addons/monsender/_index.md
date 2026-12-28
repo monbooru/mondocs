@@ -22,5 +22,5 @@ the downloading. The one thing your browser loads from elsewhere is
 the thumbnails of a page scan, which you can
 [turn off](guides/scanning/index.md#previews).
 
-To get going, [install it](getting-started/install.md) and
-[pair it with monloader](getting-started/setup/index.md).
+To get going, [install it](install/index.md) and
+[pair it with monloader](install/index.md#connect-it-to-monloader).

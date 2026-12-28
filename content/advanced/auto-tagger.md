@@ -1,82 +1,24 @@
 ---
-title: "Auto-tagger: GPU and models"
-weight: 30
+title: Auto-tagger models
+weight: 35
 ---
 
 The [auto-tagger guide](../guides/auto-tagger/index.md) covers
-installing and running taggers. This page is about making them faster
-with a GPU, bringing your own models, and the settings that only live
-in files. The worker settings named here are the local worker's; a
-worker on another machine takes its own from
-[Workers](workers.md#monworkers-settings).
+installing and running taggers. This page is about putting a model in
+place by hand, bringing your own, and the files behind a tagger's
+mappings. Tagging on a GPU is on
+[Workers](workers.md#running-on-a-gpu).
 
-## Running on a GPU
+## Installing a model by hand
 
-Tagging runs on the CPU by default. To use a GPU, pick it under
-**Settings -> Auto-Tagger -> Local worker -> Execution provider** (or
-set `tagger.execution_provider`):
-
-| Provider | For |
-|---|---|
-| `cuda` | NVIDIA |
-| `tensorrt` | NVIDIA, with TensorRT |
-| `directml` | any Direct3D 12 GPU on Windows |
-| `openvino` | Intel GPUs |
-| `coreml`, `coremlv2` | Apple hardware |
-
-The bundled Windows downloads already carry a runtime built with
-DirectML, so `directml` works with nothing else to install. `cuda` and
-`tensorrt` need two things that don't come with monbooru or monworker.
-
-The first is an ONNX Runtime built for them: take the archive with
-`gpu` in its name from the
-[ONNX Runtime releases](https://github.com/microsoft/onnxruntime/releases)
-and copy the libraries in its `lib` folder next to
-monworker (in a bundled download, the monbooru folder), over the
-`onnxruntime.dll` or `libonnxruntime.so` that came with it. Or leave
-them where they are and point `ORT_LIB_PATH` at that one file.
-
-The second is NVIDIA's own libraries: CUDA and cuDNN for `cuda`,
-TensorRT on top of them for `tensorrt`. Which versions depends on the
-ONNX Runtime release you took; the
-[CUDA](https://onnxruntime.ai/docs/execution-providers/CUDA-ExecutionProvider.html#requirements)
-and
-[TensorRT](https://onnxruntime.ai/docs/execution-providers/TensorRT-ExecutionProvider.html#requirements)
-pages have the table. On Windows their DLLs go next to monworker too;
-on Linux they have to be on the library path. Restart the worker
-afterwards (for the local one, restart monbooru).
-
-Those releases have no build for `openvino`: use the `-openvino`
-Docker image, monbooru's or monworker's.
-
-On Docker, the default image is CPU-only. Use the `-cuda` image tag
-for NVIDIA or `-openvino` for Intel, and pass the GPU into the
-container the usual way; the compose file has a commented example for
-each. An Intel GPU also needs `/dev/dri` passed in and the container
-added to the host's render group. Both tags are amd64 only, and
-neither carries TensorRT.
-
-The first GPU run compiles the model and caches the result under the
-data folder (`.nv-cache/` for CUDA, `.openvino-cache/` for OpenVINO),
-so keep that folder on a persistent volume.
-
-On a GPU, raise **Parallel images** under
-**Settings -> Auto-Tagger -> Local worker** (`tagger.parallel`,
-default 4) if the GPU sits idle during a job; **CPU threads** beside it
-(`tagger.cpu_threads`) caps the cores its models use. If
-**Settings -> Stats** shows slots waiting for a call during a job,
-monbooru isn't preparing images fast enough: raise **Images prepared
-at once** in the Workers block (`tagger.prepare_parallel`, `auto` at
-0). DirectML tags one image at a time whatever you set.
-
-## More models
-
-The [monbooru-plugins](https://github.com/monbooru/monbooru-plugins)
-registry lists every tagger monbooru supports in `TAGGERS.md`, each
-one a folder under `taggers/`. To add one, copy its folder into the
-models folder: it shows up in **Settings -> Auto-Tagger** with an
-**Install** button that shows the commands to fetch the weights, which
-the folder does not hold.
+The [registry](https://github.com/monbooru/registry) holds every
+tagger monbooru supports, each one a folder under
+[`taggers/`](https://github.com/monbooru/registry/tree/main/taggers).
+monloader's [Registry](../addons/registry/index.md) page installs one
+on the worker you pick. Without monloader, copy a tagger's folder into
+the models folder: it shows up in **Settings -> Models** with an
+**Install** button that says how to fetch the weights, which the
+folder does not hold.
 
 A registry folder holds a `model.json` (the description, the default
 thresholds and the files to download), and when the model needs them
@@ -98,7 +40,7 @@ label file:
 - `tags.txt`: one label per line, all `general`.
 - a `.json` label file, described by the `tagger.json` below.
 
-The new tagger shows up in **Settings -> Auto-Tagger** on the next
+The new tagger shows up in **Settings -> Models** on the next
 page load.
 
 monbooru works out how to feed `.csv` (WD14-style) and `.txt`
@@ -172,31 +114,16 @@ also write or share that file by hand:
 - `name`, if set, renames the tag. A rule into `rating` has to end on
   one of the four ratings.
 
-The suggested taggers come with rules of their own, taken from their
-registry folders, and any other model from the registry brings its own
-as `dispatch_default.json`. Your file goes on top: a rule for the same
-label replaces the shipped one, a new label is added.
+A model from the registry brings rules of its own, as
+`dispatch_default.json`. Your file goes on top: a rule for the same
+label replaces the shipped one, a new label is added. With monloader
+paired, the label rules of the
+[rule sets](../addons/monloader/guides/rules/index.md#rule-sets) you
+added in monloader come in between: they replace the model's own, and
+yours replace them.
 
-## Memory
-
-A model stays loaded for 15 minutes after its last run, then unloads
-to free RAM and VRAM.
-**Settings -> Auto-Tagger -> Local worker -> Unload the model after**
-sets the delay (`tagger.idle_release_after_minutes`).
-**Settings -> Maintenance -> Free memory** unloads the models on the
-spot.
-
-## Videos and archives
-
-A video is tagged from five frames and an archive from its pages, and
-a label has to show up on several of them to stick.
-`tagger.aggregation.min_hit_fraction` (default `0.05`) sets what share
-of the frames that is. Set it to `0` and one frame is enough.
-
-## Environment variables
-
-| Variable | What it does |
-|---|---|
-| `MONBOORU_TAGGER_WORKER_LOG` | Log level (`warn` / `info` / `debug`) for the local worker only. Unset, it follows monbooru's own level. |
-| `MONBOORU_TAGGER_DIRECTML_DEVICE_ID` | Which GPU DirectML uses, by adapter number. Defaults to `0`. |
-| `CUDA_CACHE_PATH` | Where CUDA keeps its compiled cache. Defaults to `.nv-cache/` in the data folder. |
+**Import rules**, in the mappings tab, adds the rules a
+[rule set](https://github.com/monbooru/registry/tree/main/rules) has for
+that tagger to yours. A label you already have a rule for keeps it. The
+rules are copied once: a newer version of the set is imported again by
+hand.

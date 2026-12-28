@@ -18,10 +18,10 @@ There are two ways in:
   right. Subfolders are fine, and show up as a folder tree in the
   sidebar.
 - **Upload from the browser**: open **Inbox** in the top menu, drop
-  files on the drop zone at the top and press **[Upload]**.
+  files on the drop zone at the top and press **Upload**.
 
-monbooru takes JPEG, PNG, WebP, AVIF, JPEG XL, GIF, MP4, WebM, and
-CBZ/ZIP comic archives. A file you add twice, even under two
+monbooru takes JPEG, PNG, WebP, AVIF, JPEG XL, GIF, MP4, M4V, WebM,
+and CBZ/ZIP comic archives. A file you add twice, even under two
 different names, shows up once.
 
 New images land in the [inbox](../../guides/inbox/index.md), the pile

@@ -4,7 +4,7 @@ weight: 80
 ---
 
 A gallery is a folder of images with its own database: its own tags
-(except the [global ones](../tag-cleanup/index.md#global-tags)), saved
+(except the [global ones](#global-tags)), saved
 searches, collections and relations. Use more than one to keep things
 fully apart, say art in one and family photos in another, and switch
 between them from the footer.
@@ -38,6 +38,23 @@ and snapshot tools leave behind (`@eaDir`, `#recycle`, `.Trash-*`...).
 Images the list newly covers are marked missing on the next sync,
 never deleted.
 
+## Global tags
+
+Each gallery keeps its own tags, so an alias or an implication declared
+in one does nothing in the others. A global tag is the same tag in
+every gallery: same name, category, aliases, implied tags and note,
+while its images and counts stay per gallery. Make `hakurei_reimu`
+global and its alias `reimu_hakurei` and the implied `touhou` hold in
+every gallery; a rename or a new alias made in one reaches the others a
+moment later.
+
+Select tags on the Tags page and use **Make global...**.
+
+**Make local** on a global tag's page stops sharing it: every gallery
+keeps the tag as it is, and you edit them apart from then on.
+
+A gallery you add later starts with every global tag.
+
 ## Export
 
 Each gallery can be exported in three formats:
@@ -67,6 +84,11 @@ application (see [Migrating](../migrating.md)). There are two modes:
 
 Entries whose file isn't on disk still come in, tagged and marked
 missing; `missing:true` finds them.
+
+A big export doesn't have to go through the browser. Put the file in
+the `import` folder inside monbooru's data folder (on Docker,
+`/data/import`) and pick it under **Or a file in the import folder**
+in the dialog: it's read from there, with nothing to upload.
 
 ## Transfer
 

@@ -70,22 +70,20 @@ form: hydrus namespaces become categories (`creator:` is artist,
 `series:` is copyright...), and bookkeeping namespaces like `title:`
 or `filename:` are left out.
 
-## Its mappings and blacklist
+## Its mappings and rules
 
-**Settings -> Sites** has a `ptr` row at the top. **Edit** sets what
-happens to the tags the PTR answers, the way
-[a site's mappings](../mapping/index.md#editing-a-sites-profile) do:
+The **Sites** page has a `ptr` row, the last one. **Edit** on it opens
+a **Rating map** and a **Category map** that work like
+[a site's](../mapping/index.md#editing-a-sites-profile): they set how
+the PTR's ratings and namespaces are read. The category map is keyed
+by hydrus namespace, and `general` covers tags with no namespace.
 
-- **Rating map**, **Category map** and **Tag rules** change the tags
-  monbooru receives. The category map is keyed by hydrus namespace,
-  and `general` covers tags with no namespace.
-- **Blacklist**: an image matching a rule gets no tags from the PTR,
-  while online lookups still run. The global blacklist does not apply
-  here.
-
-The tag rules in **Settings -> Rules** apply here too, and the
-categories unchecked there are dropped. All of this only changes what
-comes in: contributing back keeps the PTR's own spellings.
+For the PTR's own [rules](../rules/index.md), add them on the
+**Rules** page and pick `ptr` as their site. An image matching one of
+its **skip post** rules gets no tags from the PTR, while online
+lookups still run. The rules for all sites apply to the PTR too,
+except the ones that skip posts. All of this only changes what comes
+in: contributing back keeps the PTR's own spellings.
 
 ## Contributing back
 
@@ -94,8 +92,6 @@ curate yourself, from monbooru (see
 [Contributing to the PTR](../../../../guides/ptr-contributions/index.md)).
 
 Create the account from the **Account** card on the PTR page. It's
-anonymous, and volunteers (janitors) review what you send. The account
-is its key: lose the key and you lose the account, so use the card's
-button to reveal it and keep a copy somewhere safe. The
-**Contributions** card keeps a record of what you sent, and anything
-that failed on the way can be retried from there.
+anonymous, and the account is its key: lose the key and you lose the
+account, so use the card's button to reveal it and keep a copy somewhere
+safe.

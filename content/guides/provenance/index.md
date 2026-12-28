@@ -1,6 +1,6 @@
 ---
 title: Sources and notes
-weight: 105
+weight: 28
 ---
 
 Besides its tags, an image can remember where it came from and what
@@ -13,7 +13,8 @@ you know about it. All of it is on the image's page.
 A source is a link to where the image lives online: a booru post, an
 artist's page. An image can have several. monloader adds them when it
 downloads or [looks an image up](../lookup/index.md), and you can add
-your own.
+your own, to one image on its page or to a whole selection with
+**Source** in the batch bar.
 
 Open a source and it shows what the booru post said about the image:
 the artist's original upload it points to (often a pixiv or twitter

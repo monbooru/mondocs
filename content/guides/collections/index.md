@@ -39,9 +39,7 @@ downloaded as loose images but reads as one book. The archive lands
 in your upload folder, and the collection and its images stay as they
 were.
 
-Videos and comic archives can't go in an archive, so a collection
-holding one can't be packed. To send a collection to someone instead,
-download it as a zip; see
+To send a collection to someone instead, download it as a zip; see
 [Galleries](../galleries/index.md#download).
 
 To unpack an archive into a collection, see

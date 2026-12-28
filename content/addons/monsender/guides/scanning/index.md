@@ -20,12 +20,12 @@ images arrive in monbooru without tags (see
 ## What the chooser lists
 
 - Only what monbooru can store: JPEG, PNG, GIF, WebP, AVIF and JPEG XL
-  images, and MP4 and WebM videos.
+  images, and MP4, M4V and WebM videos.
 - Nothing smaller than the **min image size** (64 pixels by default),
   which keeps out icons and buttons.
 - At most the **scan cap** (100 by default).
 
-Both are in [settings](../../settings/index.md).
+Both are in the extension's options.
 
 When the page offers an image in several sizes, its card has a button
 per size, with the largest picked for you.
@@ -37,8 +37,8 @@ ticked, so you can send them again once it's fixed.
 
 The thumbnails load straight from wherever the images live. If you'd
 rather the chooser contact no other server at all, turn **previews**
-off in [settings](../../settings/index.md): cards then show the file
-name instead, and picking works the same.
+off in the options: cards then show the file name instead, and picking
+works the same.
 
 A tile marked "preview failed" couldn't be shown, usually because the
 site refuses to serve its images elsewhere. You can still send it;

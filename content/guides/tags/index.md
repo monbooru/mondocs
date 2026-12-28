@@ -38,9 +38,9 @@ The **Categories** page lets you recolour categories, add your own and
 change their order: drag a row to move its group of tags up or down on
 the image page and in the gallery sidebar.
 
-To fold spellings together, keep a name out for good or
-[share a tag with your other galleries](../tag-cleanup/index.md#global-tags),
-see [Cleaning up tags](../tag-cleanup/index.md).
+To fold spellings together or keep a name out for good, see
+[Cleaning up tags](../tag-cleanup/index.md). To share a tag between
+galleries, see [Global tags](../galleries/index.md#global-tags).
 
 ## Ratings and the SFW ceiling
 
@@ -59,9 +59,9 @@ own ceiling.
 ## Where tags come from
 
 A tag can come from several places: you, an auto-tagger, a booru that
-monloader pulled from, the Hydrus Public Tag Repository, or monbooru
-itself. monbooru keeps track of each one separately, and an image's tag
-list shows it next to the tag:
+monloader pulled from, the Hydrus Public Tag Repository, a plugin, or
+monbooru itself. monbooru keeps track of each one separately, and an
+image's tag list shows it next to the tag:
 
 - `87%`: only an auto-tagger put the tag there, and that's how sure it
   was.

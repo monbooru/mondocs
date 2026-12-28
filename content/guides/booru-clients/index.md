@@ -20,7 +20,7 @@ The address is built from the one your browser reached monbooru at,
 so open Settings from the address your phone would use, such as
 `http://192.168.1.20:8455`, rather than `localhost`. With the compose
 file, monbooru only answers on its own machine until you change that
-(see [Running it on a server](../../advanced/configuration.md#running-it-on-a-server)).
+(see [Running on a server](../../advanced/server.md)).
 
 ## Adding it to a client
 

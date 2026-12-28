@@ -7,12 +7,12 @@ Reverse lookup starts from a file instead of a URL and finds the post
 it came from, with its tags. monloader asks a list of sources in turn,
 the lookup chain, and brings back the first answer.
 
-![The lookup chain in Settings](lookup-chain.webp)
+![The lookup chain in the Lookup column of the Sites page](lookup-chain.webp)
 
 Most lookups come from monbooru, when you look up an image you already
 have (see [monbooru's lookup guide](../../../../guides/lookup/index.md)).
 You can also paste a file's md5 into monloader's add bar to import the
-post that has it. Either way, each lookup shows up on the queue page
+post that has it, through the md5 searches only. Either way, each lookup shows up on the queue page
 like a download.
 
 ## The lookup chain
@@ -25,15 +25,13 @@ wins. There are two kinds of source:
 - **A similarity service**, IQDB or SauceNAO. These compare what the
   picture looks like, so they find re-saved copies too, and answer
   with candidates and a match score. The best candidate at or above
-  **Min similarity %** (80 by default) is then downloaded like any
+  **Min similarity** (80% by default) is then downloaded like any
   post.
 
-The **Lookup** section of the Settings page is where you choose which
-sources are asked, in what order, and the minimum similarity. A source
-that's down or refuses is skipped and the chain carries on.
-
-A pasted md5 has no picture to compare, so it only goes to the md5
-searches.
+The **Lookup** column of the **Sites** page is where you choose which
+sources are asked and in what order; the minimum similarity is under
+the table. A source that's down or refuses is skipped and the chain
+carries on.
 
 ## Credentials
 
@@ -44,7 +42,7 @@ nothing until you set it up.
   danbooru row in [sites](../sites/index.md)). Danbooru only lets
   accounts of Member level or above, with a verified email, use it.
 - **SauceNAO** needs its own API key, free from saucenao.com. Enter it
-  with the **Key** button in the lookup section.
+  with **Edit** on the `saucenao` row.
 - The md5 searches use each site's usual login: gelbooru and rule34,
   for instance, need their API key.
 
@@ -70,10 +68,8 @@ from the chain.
 
 ## Nightly lookups from monbooru
 
-monbooru's nightly run can look up the images that have no source yet
-(see [Looking up a library overnight](../../../../guides/lookup/index.md#looking-up-a-library-overnight)).
-monloader sets how far it goes: **Nightly lookups per day** in **Settings ->
-Lookup** is how many images a night it accepts, 25 by default. These
-lookups wait behind everything else, so they never hold up a URL you
-paste. Lookups you start by hand in monbooru don't count against the
-budget.
+monbooru can
+[look up a library overnight](../../../../guides/lookup/index.md#looking-up-a-library-overnight),
+a few images at a time: **Nightly lookups**, under the table on the
+**Sites** page, says how many a day, 25 by default. Lookups you start
+by hand don't count.

@@ -74,17 +74,9 @@ to download anything: put it on the `PATH` or set
 `gallerydl.binary_path`. Without it the UI still runs and downloads
 fail until it's there.
 
-Command-line flags:
-
-- `-config <path>`: the config file (default `./monloader.toml`).
-- `-hash-password <password>`: print a password hash and exit.
-- `-desktop`: the desktop profile (OS folders or a portable folder, a
-  log file, a browser at startup, the setup page); every download has
-  it on.
-- `-no-browser`: with `-desktop`, don't open a browser.
-- `-version`: print the version and exit.
-- `healthcheck`: probe the local `/health` endpoint and exit non-zero
-  when it doesn't answer.
+monloader takes the same
+[command-line flags](../../advanced/configuration.md#command-line-flags)
+as monbooru, `plugin check` aside.
 
 ## Site profiles
 
@@ -92,10 +84,12 @@ How monloader reads a site is data, not code: each known site has a
 profile, a small JSON file. The profile tab of a site's dialog
 ([Metadata mapping](guides/mapping/index.md#editing-a-sites-profile))
 writes yours to `profiles/<site>.json` next to the config, on top of
-the shipped one. The shipped profiles are the same files, in
-`internal/mapping/profiles/`, so contributing a fix or a new site is a
-pull request adding your file there. The **export** tab of the site's
-dialog gives you the file, without your credentials.
+the shipped one. The shipped profiles are the same files, and the
+[registry](https://github.com/monbooru/registry/tree/main/sites) holds
+the newest ones. Contributing a fix or a new site is a pull request
+there, and the **share** tab of the site's dialog prepares it: it
+checks your file, leaves your credentials out and opens GitHub with
+it.
 
 | Field | Purpose |
 |---|---|
@@ -103,6 +97,7 @@ dialog gives you the file, without your credentials.
 | `kind` | `booru` (the default), `manga` (galleries become one cbz), or `other` |
 | `post_url_template` | the post page, with `{id}` or any gallery-dl keyword, such as `{author[handle]}` |
 | `md5_search_template` | the hash search URL, with `{md5}`; makes the site usable for lookups |
+| `older_tag` | the search tag for the posts older than `{id}`, such as `id:<{id}`; a long search carries on with it where the site refuses a far page |
 | `auth` | `none`, `api_optional`, `api_required`, `username_password`, `cookies` or `oauth` |
 | `hosts` | other hosts that belong to the site (file CDNs, mirrors) |
 | `example` | a sample URL for the site's test button |

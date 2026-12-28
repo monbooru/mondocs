@@ -37,7 +37,7 @@ the field.
 the final call.
 
 The result shows in the popup within a few seconds. If monloader takes
-longer than the wait set in [settings](../settings/index.md), the
+longer than the wait set in the options (20 seconds by default), the
 popup says "queued" and the job carries on in the queue below.
 
 ## The keyboard shortcut
@@ -57,6 +57,9 @@ extension sends the best thing it can:
 3. otherwise the file itself, untagged, in the largest size the page
    offers.
 
+The menu is on links too. Right-click one and the link is what's
+sent, not the page you're on.
+
 When it sent the page but you pointed at one image, say on a post
 holding a finished piece plus sketches, a note appears next to the
 image for a few seconds. Click **only this image** in it to swap the
@@ -72,13 +75,8 @@ outcomes in short words (new, dup, skip, fail...), explained on
 [Downloading](../../monloader/guides/downloading/index.md#per-item-outcomes).
 Hover a failed row to see why.
 
-Rows carry monloader's own actions: **[retry]** on a job that didn't
-finish cleanly, **[force download]** on one that skipped posts
-monloader had fetched before, and **[continue]** and **[fetch all]**
-on a tag search that stopped at monloader's limit.
-[Downloading](../../monloader/guides/downloading/index.md#retrying)
-explains each.
-
-The pause button at the top of the popup is monloader's own
-[pause](../../monloader/guides/downloading/index.md#pause-and-resume):
-it holds the whole queue, not only what this browser sent.
+The buttons on a row and the pause at the top of the popup are
+monloader's own; see
+[Retrying](../../monloader/guides/downloading/index.md#retrying) and
+[Pause and resume](../../monloader/guides/downloading/index.md#pause-and-resume).
+Pausing holds the whole queue, not only what this browser sent.

@@ -10,7 +10,7 @@ section says what stays behind.
 
 Once you have the export, drop it into the import dialog and pick
 **Merge** or **Replace**; [Galleries](galleries/index.md#import)
-explains the two.
+explains the two, and where to put an export too large to upload.
 
 ## Hydrus Network
 

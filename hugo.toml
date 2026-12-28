@@ -30,7 +30,7 @@ noClasses = false
 [params]
   root = '/'
   github = 'https://github.com/monbooru/monbooru'
-  demo = 'https://monbooru.github.io/demo/'
+  demo = 'https://demo.monbooru.com/'
 
 [[cascade]]
   [cascade._build]

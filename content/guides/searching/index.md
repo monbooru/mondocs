@@ -91,12 +91,14 @@ The menu and the arrow after the search bar set the order. The shuffle
 button next to them (`R`) puts the results in random order and keeps
 the same shuffle as you turn pages.
 
+To keep a search around, run it and press **Save search** beside the
+search bar. Saved searches show in the sidebar, one list per gallery.
+
+## Viewer and slideshow
+
 The play button at the end of the search controls (`v`) opens the
 viewer on the search, or only on the images you've ticked: scroll or
 pinch to zoom, drag to pan, and the arrows step through. Its slideshow
 button, or `s`, plays them one after the other. On an image's page,
 the same button, or a click on the picture, opens the viewer there,
 with the search you came from behind the arrows.
-
-To keep a search around, run it and press **Save search** beside the
-search bar. Saved searches show in the sidebar, one list per gallery.

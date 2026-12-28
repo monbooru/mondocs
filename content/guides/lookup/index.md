@@ -53,9 +53,9 @@ and each night it works through the images that have no source yet.
   every waiting image each night, and tries again when monloader's
   copy of the PTR gets new data.
 - The booru pass costs a real request per image, so monloader only
-  accepts so many a day; set that with **Nightly lookups per day**
-  under monloader's **Settings -> Lookup**. When the day's allowance
-  runs out, the pass picks up where it stopped the next night.
+  accepts [so many a day](../../addons/monloader/guides/lookup/index.md#nightly-lookups-from-monbooru).
+  When the day's allowance runs out, the pass picks up where it stopped
+  the next night.
 
 An image that isn't found waits longer and longer before the next try,
 and after a handful of misses online it's marked nothing found and

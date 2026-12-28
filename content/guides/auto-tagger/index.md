@@ -17,23 +17,21 @@ anything you typed.
 
 The model runs in monworker, a small program that comes with every
 download and image but the lite ones. Press **Enable** on the `local`
-row under **Settings -> Auto-Tagger -> Workers** and monbooru runs it
-for you; the taggers list shows up once a worker is on.
+row under **Settings -> Workers** and monbooru runs it for you; the
+taggers list under **Settings -> Models** shows up once a worker is on.
 
 ## Installing a model
 
-Open **Settings -> Auto-Tagger** and press **Install** on one of the
-suggested models. The dialog tells you which files to download and
-where to put them, or gives you a command that fetches them. Reload
-the page once the files are in place: the model is switched on as soon
-as monbooru finds them.
+Models come from the [registry](../../addons/registry/index.md). With
+monloader paired, follow **Get models in monloader's Registry** under
+**Settings -> Models**, pick a model there and the worker to put it
+on. It's switched on as soon as it arrives.
 
 ![The taggers list with one model installed and enabled](taggers-table.webp)
 
-More models are listed in the monbooru-plugins registry: copy a
-model's folder into the worker's models folder. Other ONNX tagging
-models can work as well; see
-[Auto-tagger: GPU and models](../../advanced/auto-tagger.md).
+Without monloader, or for a model of your own, you put the files in
+place yourself: see
+[Auto-tagger models](../../advanced/auto-tagger.md#installing-a-model-by-hand).
 
 ## Tuning it
 
@@ -66,7 +64,7 @@ merged, so a tag two models agree on is added once.
   batch bar. To catch up on everything no model has seen yet, search
   `autotagged:false` first. With two workers or more, tick the ones
   that share the images.
-- **Every night:** tick **Run enabled auto-taggers** in
+- **Every night:** tick **Run enabled taggers** in
   **Settings -> Schedule** (see [Maintenance](../maintenance.md#nightly-schedule)).
   Each tagger takes the images it hasn't read yet, so one you turn on
   later catches up on the whole library.
@@ -80,11 +78,10 @@ a GPU or a server, and monbooru sends them the work. While another
 worker that holds the model is up, the local one stands by and only
 takes what no other worker can.
 
-To add one, press **Add a worker** under **Settings -> Auto-Tagger**;
+To add one, press **Add a worker** under **Settings -> Workers**;
 [Workers](../../advanced/workers.md) shows the steps from getting
 monworker to a remote machine. Each worker has its own models folder,
-so install a model on every worker that should run it: **Install**
-asks which one.
+so install a model on every worker that should run it.
 
 What you set under **Configure** holds for every worker: a worker only
 runs the model, and monbooru decides which tags it keeps.

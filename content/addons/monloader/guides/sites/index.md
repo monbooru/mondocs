@@ -10,13 +10,18 @@ generic one for everything else. You only need to set a site up when
 it wants a login, when you want its downloads in a particular gallery,
 or when its tags need fixing.
 
-## The sites tables
+## The Sites page
 
-![The sites tables on the Settings page](settings-sites.webp)
+![The Sites page with a search open above the table](settings-sites.webp)
 
-The sites tables in **Settings** list the sites you've set up, not the
-sites that work, so they start short. Add a site with the search box
-above them.
+The **Sites** page lists the sites you've set up, plus the ones
+reverse lookup asks. It isn't the list of sites that work, so it
+starts short. Add a site with the search box above the table.
+
+The **Lookup** column and the numbers under the table belong to
+[reverse lookup](../lookup/index.md#the-lookup-chain), the `ptr` row
+to the [Hydrus PTR](../ptr/index.md), and **Host labels** to
+[Metadata mapping](../mapping/index.md#one-label-per-site).
 
 The **Login** column says what a site needs, and flags a site that's
 missing it:
@@ -36,23 +41,21 @@ block requests that don't.
 
 For a site monloader has no profile for, the login type is a guess
 from gallery-dl's data. If it's wrong, fix it on the site's
-**profile** tab.
+**login** tab.
 
 ## Setting up a site
 
 ![A site's edit dialog](site-edit.webp)
 
-**Edit** on a site's row opens its settings. There you can:
+**Edit** on a site's row opens its settings. Besides its login, you can:
 
 - send the site's downloads to a
   [gallery and folder of their own](#where-downloads-go);
-- enter its **credentials**, which are never shown back once saved;
-- fix how its tags and ratings are read, on the **profile** and
-  **tags** tabs (see [Metadata mapping](../mapping/index.md#editing-a-sites-profile));
-- set the **user agent** its requests send, on the **advanced** tab: any
-  text, or the gallery-dl preset `+firefox`, `+chrome` or `+gallery-dl`;
-- add extra [gallery-dl options](https://gdl-org.github.io/docs/configuration.html)
-  for anything monloader has no field for.
+- fix how its tags and ratings are read (see
+  [Metadata mapping](../mapping/index.md#editing-a-sites-profile));
+- set its user agent, or any
+  [gallery-dl option](https://gdl-org.github.io/docs/configuration.html)
+  monloader has no field for, on the **advanced** tab.
 
 **Test** tries the site with your credentials and tells you whether it
 works, needs a login, or is blocked by a captcha.

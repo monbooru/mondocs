@@ -9,9 +9,6 @@ monbooru is a Go program. From a checkout of the
 ```bash
 CGO_ENABLED=0 go build -o monbooru ./cmd/monbooru
 
-# with the Linux tray icon (needs GTK 3 and libayatana-appindicator)
-CGO_ENABLED=1 go build -tags tray -o monbooru ./cmd/monbooru
-
 ./monbooru -config /path/to/monbooru.toml
 ```
 

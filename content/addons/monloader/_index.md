@@ -22,8 +22,11 @@ similarity (IQDB, SauceNAO), and optionally a local copy of the Hydrus
 Public Tag Repository, then bring the tags and sources it finds back
 into monbooru. See [Reverse lookup](guides/lookup/index.md).
 
+Its **Registry** page is where you get what others have shared for
+monbooru. See [Registry](../registry/index.md).
+
 monloader reaches your library only through monbooru's API. Like
 monbooru, it's meant for your home network, not the open internet.
 
-Start with [Install](getting-started/install.md), then
-[pair it](getting-started/pairing/index.md) with monbooru.
+Start with [Install](install/index.md), which also pairs it with
+monbooru.

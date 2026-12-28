@@ -28,15 +28,15 @@ knows about your files.
 
 The compose file uses `ghcr.io/monbooru/monbooru:latest`. Change the
 tag to choose where auto-tagging runs: `latest` on the CPU,
-`latest-cuda` on an NVIDIA GPU, `latest-openvino` on an Intel GPU,
+`latest-cuda` on an NVIDIA GPU, `latest-webgpu` on an AMD or Intel GPU,
 `latest-lite` with no worker, for no auto-tagging or a worker on
 another machine.
-See [Running on a GPU](../advanced/auto-tagger.md#running-on-a-gpu) for the setup, and [Auto-tagger](../guides/auto-tagger/index.md#turning-it-on)
+See [Running on a GPU](../advanced/workers.md#running-on-a-gpu) for the setup, and [Auto-tagger](../guides/auto-tagger/index.md#turning-it-on)
 for how to turn it on.
 
 The compose file only answers on the machine it runs on. To open
 monbooru from another device, see
-[Running it on a server](../advanced/configuration.md#running-it-on-a-server).
+[Running on a server](../advanced/server.md).
 
 The container runs as user `1000:1000`, the usual first user on a
 Linux machine. Change `user:` in the compose file to your own uid:gid
@@ -74,10 +74,9 @@ next to it, and leave the rest alone.
 
 Each build comes in two flavours:
 
-- **lite** is the program alone. It has no auto-tagger, and video,
-  AVIF and JPEG XL thumbnails need ffmpeg installed on your system.
-- **bundled** adds ffmpeg and the auto-tagger, so everything works
-  out of the box.
+- **lite** is the program and ffmpeg. It has no auto-tagger.
+- **bundled** adds the auto-tagger, so everything works out of the
+  box.
 
 ## Installed
 
@@ -102,9 +101,6 @@ download.
 
 A Flatpak keeps all three under
 `~/.var/app/io.github.monbooru.Monbooru/` instead.
-
-To run monbooru as a service on a server, see
-[Configuration](../advanced/configuration.md#running-it-on-a-server).
 
 ## Next
 

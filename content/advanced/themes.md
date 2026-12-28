@@ -3,18 +3,20 @@ title: Themes
 weight: 20
 ---
 
-Four themes come with monbooru: `dark` (the default), `light`,
-`legacy-dark` and `legacy-light`. You pick between them under
-**Settings -> Plugins -> Themes**, and the choice applies at once. You
-can share your own in the
-[monbooru-plugins registry](https://github.com/monbooru/monbooru-plugins).
+Two themes come with monbooru: `dark` (the default) and `light`. You
+pick between them under **Settings -> Plugins -> Themes**, and the
+choice applies at once. The
+[registry](https://github.com/monbooru/registry) has more: monloader's
+[Registry](../addons/registry/index.md) page installs one, or you copy
+a theme's folder into `themes/`, next to `monbooru.toml`. You can
+[share your own](../addons/registry/index.md#sharing-your-own) there.
 A theme folder works in monloader too, picked under its
 **Settings -> Themes**.
 
 ## Making your own
 
-A theme is a folder in `themes/`, next to `monbooru.toml`, holding a
-`theme.css` and, if you want, a logo, a tab icon and drawings:
+A theme is a folder in `themes/` holding a `theme.css` and, if you
+want, a logo, a tab icon and drawings:
 
 ```
 /config/themes/mytheme/theme.css
@@ -28,7 +30,8 @@ A theme is a folder in `themes/`, next to `monbooru.toml`, holding a
 The other drawings are `mascot-hello.png` (the first-run setup page),
 `mascot-sparkle.png` and `mascot-sleep-head.png` (monloader only), and
 `mascot-sparkle-head.png` (beside a running job). The registry's
-`dark` and `light` folders carry every one of them. A theme without a
+`light` theme and its `examples/themes/starter` carry every one of
+them. A theme without a
 drawing shows none there.
 
 It shows up in the picker straight away. On first start monbooru
@@ -126,6 +129,11 @@ monloader only:
   --accent:   #3f51b5;
   --link:     #303f9f;
   --monbooru: #a3243b;
+  --heat-0:   #e4e2dc;   /* the PTR activity grid, none to most */
+  --heat-1:   #c5cae9;
+  --heat-2:   #7986cb;
+  --heat-3:   #3f51b5;
+  --heat-4:   #283593;
 }
 ```
 

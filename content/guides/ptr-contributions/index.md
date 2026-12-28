@@ -3,14 +3,14 @@ title: Contributing to the PTR
 weight: 100
 ---
 
-Once monloader keeps a copy of the
-[Hydrus Public Tag Repository (PTR)](../../addons/monloader/guides/ptr/index.md)
-and you have a PTR account, monbooru lets you give back: add tags your
-images have that the PTR lacks, and ask for wrong ones to be removed.
-Volunteers there (janitors) review what needs a second look.
+If you use the
+[Hydrus Public Tag Repository (PTR)](../../addons/monloader/guides/ptr/index.md),
+you can give back: add tags your images have that the PTR lacks, and ask
+for wrong ones to be removed. Volunteers there (janitors) review what
+needs a second look.
 
-Everything goes through monloader. You need its PTR copy fully synced,
-and a contribution account created on monloader's PTR page.
+It goes through monloader, which needs its PTR copy fully synced and
+[an account](../../addons/monloader/guides/ptr/index.md#contributing-back).
 
 ## From an image
 
@@ -26,12 +26,12 @@ The contribute dialog has two lists:
   there), and the row says so. A row marked "not a PTR tag" would
   create a brand new tag on the PTR, so check first that the PTR
   doesn't already know it under another name.
-- **ask to remove**: tags the PTR has for this file that your image
+- **petition removal**: tags the PTR has for this file that your image
   doesn't. Your image lacking a tag doesn't make it wrong, so only
   tick one that is actually wrong for the picture, and give a reason.
 
 Added tags apply right away. Petitions go to the janitors with your
-reason, and can't be taken back once sent.
+reason.
 
 ## From a tag
 
@@ -49,14 +49,14 @@ keep yours as the alias. Either way, the two are linked from then on.
 
 Its **Contribute...** dialog works like the image one: **suggest**
 sends aliases and implications you declared that the PTR doesn't have,
-and **ask to remove** asks for wrong ones to go. Both need a short
+and **petition removal** asks for wrong ones to go. Both need a short
 reason for the janitors. The dialog only sends what your own tags
 declare, so set things up in monbooru first, then contribute.
 
 ## Afterwards
 
-monloader keeps the history of everything you sent: what was applied,
-what a janitor approved or turned down, what's still waiting. Open
-its PTR page to see it; each row links back to the image or tag. Tags
-you added can be taken back from there. Suggestions and petitions
-can't, which is why the dialogs ask before sending.
+monloader's PTR page keeps the history of everything you sent: what was
+applied, what a janitor approved or turned down, what's still waiting.
+Tags you added can be taken back from there, and anything that failed on
+the way can be sent again. Suggestions and petitions can't be taken
+back.

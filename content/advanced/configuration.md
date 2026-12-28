@@ -50,7 +50,8 @@ monloader_url = ""               # monloader's address as your browser sees it,
 [monloader]
 api_url = ""                     # the monloader address monbooru calls;
                                  # empty = the one learned at pairing
-# api_token and paused are written by pairing and the footer light
+# api_token, paused and allow_install are written by pairing, the
+# footer light and Settings -> Plugins
 
 [paths]
 data_path  = "/data"             # databases, thumbnails, caches
@@ -69,17 +70,18 @@ ignore                = ["@eaDir", "#recycle", "#snapshot", "@Recycle", ".@__thu
 
 [tagger]
 local_worker               = false   # run the monworker next to monbooru or on the PATH
-execution_provider         = "cpu"   # the local worker's; see Auto-tagger: GPU and models
+execution_provider         = "cpu"   # the local worker's; see Workers
 parallel                   = 4       # images the local worker tags at once
 cpu_threads                = 0       # cores the local worker's models use; 0 = every core
 prepare_parallel           = 0       # images monbooru prepares at once; 0 = auto
 idle_release_after_minutes = 15      # the local worker unloads idle models; 0 = half a minute
 
 [tagger.aggregation]
-min_hit_fraction = 0.05          # see Auto-tagger: GPU and models
+min_hit_fraction = 0.05          # share of a video's frames or an archive's pages a tag
+                                 # has to show up on to stick; 0 = one is enough
 
 [[tagger.taggers]]               # one block per tagger, managed from
-name                 = "wd-swinv2"   # Settings -> Auto-Tagger
+name                 = "wd-swinv2"   # Settings -> Models
 enabled              = true
 confidence_threshold = 0.40
 category_thresholds  = { character = 0.85 }  # optional threshold per category
@@ -113,6 +115,7 @@ run_auto_taggers    = false
 find_relation_pairs = false
 lookup_ptr          = false
 lookup_booru        = false
+# plugins holds the plugin steps you ticked in Settings -> Schedule
 
 [schedule.galleries]             # optional: limit an action to some galleries
 lookup_booru        = ["anime"]  # unlisted actions run on every gallery; [] = none
@@ -131,20 +134,8 @@ tag_pairs             = true     # also pair images that share rare tags
 tag_pair_threshold    = 0.85     # how strong that tag match must be (0.7-1)
 
 [desktop]
-tray = true                      # tray icon, desktop builds only
+tray = true                      # tray icon, on Windows
 ```
-
-## Where to put the data folder
-
-The data folder (`data_path`) holds every gallery's database and
-thumbnails, the files monbooru reads most while you browse. Put it on
-the fastest local disk you have; it stays at a few tens of GB even for
-a very large library. The images can live anywhere, on another disk or
-a network share, so monbooru can run on a different machine from the
-one that holds them. The watcher doesn't see files added from the
-other side of a network share: those come in with the next sync, which
-the nightly run does by default. Files sent by monloader or the API
-come in right away.
 
 ## Environment variables
 
@@ -181,8 +172,7 @@ Two more aren't tied to a key:
   and `/gallery` mounts with it, next to the config file without it.
   Set it if you build your own image around those paths.
 
-The auto-tagger's own variables are on
-[Auto-tagger: GPU and models](auto-tagger.md), and monworker's on
+The local worker's variables and monworker's are on
 [Workers](workers.md#monworkers-settings).
 
 ## Log levels
@@ -207,42 +197,6 @@ docker exec -it monbooru monbooru -hash-password 'your-password'
 
 A login lasts `session_lifetime_days` (7 by default) or until monbooru
 restarts. Changing the password logs out every other browser.
-
-## Running it on a server
-
-Docker is the simplest way to run it on a server. Its compose file
-only publishes the port on the machine itself, so change its `ports:`
-line for other machines to reach it. To run the program directly
-instead, there's no separate server download: take a portable archive,
-and before starting it as a service,
-
-- write a `monbooru.toml` next to the program with the settings you
-  want, at least `bind_address` under `[server]` if other machines
-  need to reach it (a file you wrote skips the setup page);
-- add `-no-browser` to the launch line.
-
-Everything monbooru makes still lands in that folder, so backing up
-is copying one directory.
-
-An empty `monbooru.toml` next to the program is what makes a copy
-portable. The AppImage behaves like an installed app; put an empty
-`monbooru.toml` next to the `.AppImage` and it keeps everything beside
-it instead.
-
-## Docker details
-
-The bundled compose file runs monbooru as `user: "1000:1000"`, drops
-every container capability and adds back only `CHOWN` and
-`DAC_OVERRIDE`. monbooru uses those two to take ownership of new
-files so it can move or delete them later. If every file in your
-gallery is already owned by the user the container runs as, you can
-drop them too. Files behind a symlinked folder are never taken over;
-make them writable by that user yourself if you want monbooru to move
-or delete them.
-
-The image has a healthcheck built in (`monbooru healthcheck`, which
-probes `/health`), so `docker ps` shows the container as healthy once
-it's up.
 
 ## ComfyUI nodes
 
@@ -282,3 +236,5 @@ for the ones already in the gallery.
 - `-version`: print the version and exit.
 - `healthcheck`: probe the local `/health` endpoint and exit 0 when
   monbooru answers.
+- `plugin check <folder>`: say what monbooru makes of a plugin's
+  folder, for [plugin authors](writing-plugins.md#before-you-share-it).

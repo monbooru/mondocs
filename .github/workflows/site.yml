@@ -1,0 +1,41 @@
+name: Build the docs for the server
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: site
+  cancel-in-progress: false
+
+jobs:
+  site:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    permissions:
+      contents: write
+      id-token: write
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - run: ./build.sh
+        env:
+          HUGO_PARAMS_ROOT: /
+      - name: Pack
+        run: tar --sort=name --owner=0 --group=0 --numeric-owner -C public -cf - . | zstd -q -19 -T0 -o site.tar.zst
+      - uses: sigstore/cosign-installer@881c63bd87e38389154debd8331404ce7ca8a3ab
+      - name: Sign
+        run: cosign sign-blob --yes --bundle site.tar.zst.sigstore.json site.tar.zst
+      - name: Publish
+        run: |
+          tag="t$(date +%s)"
+          gh release create "$tag" --repo "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" --title "Docs $tag" \
+            --notes "The docs built from $GITHUB_SHA, served at https://docs.monbooru.com/." site.tar.zst site.tar.zst.sigstore.json
