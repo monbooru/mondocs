@@ -1,6 +1,7 @@
 ---
 title: Auto-tagger
-weight: 50
+weight: 40
+group: Find and tag
 ---
 
 The auto-tagger runs an image-tagging model on your own CPU or GPU. It
@@ -20,6 +21,9 @@ download and image but the lite ones. Press **Enable** on the `local`
 row under **Settings -> Workers** and monbooru runs it for you; the
 taggers list under **Settings -> Models** shows up once a worker is on.
 
+To run it on your GPU, see
+[Running on a GPU](../../advanced/workers.md#running-on-a-gpu).
+
 ## Installing a model
 
 Models come from the [registry](../../addons/registry/index.md). With
@@ -37,18 +41,24 @@ place yourself: see
 
 **Configure** on a model's row opens its settings.
 
-**Galleries.** Which galleries the model runs on. Handy when one
+### Galleries
+
+Which galleries the model runs on. Handy when one
 gallery holds anime art and another your photos: an anime-trained
 model has nothing useful to say about your holiday pictures.
 
-**Thresholds.** A model gives each tag a confidence score, and tags
+### Thresholds
+
+A model gives each tag a confidence score, and tags
 below the threshold are dropped. You can set it per category: raise
 `character` to 0.85 and you get fewer wrong character guesses while
 `general` stays generous. **Max tags** caps how many tags of a
 category one image can get, and unticking a category stops the model
 from producing it at all.
 
-**Mappings.** Every label the model knows, and the tag it turns into.
+### Mappings
+
+Every label the model knows, and the tag it turns into.
 Change a label's category, rename it, or drop it when the model keeps
 getting it wrong. Changes apply from the next run.
 

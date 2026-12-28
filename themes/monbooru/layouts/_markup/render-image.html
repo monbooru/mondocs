@@ -1,13 +1,17 @@
 {{- $u := urls.Parse .Destination -}}
-{{- $src := $u.String -}}
+{{- $src := $u.String -}}{{- $w := 0 -}}{{- $h := 0 -}}
 {{- if not $u.IsAbs -}}
   {{- $path := strings.TrimPrefix "./" $u.Path -}}
   {{- with or (.PageInner.Resources.Get $path) (resources.Get $path) -}}
-    {{- $src = .RelPermalink -}}
+    {{- $src = .RelPermalink -}}{{- $w = div .Width 2 -}}{{- $h = div .Height 2 -}}
   {{- end -}}
 {{- end -}}
-<label class="lightbox">
-  <input type="checkbox" class="lightbox-state">
-  <img src="{{ $src }}" alt="{{ .Text }}"{{ with .Title }} title="{{ . }}"{{ end }}>
-  <span class="lightbox-overlay"><img src="{{ $src }}" alt="{{ .Text }}"></span>
-</label>
+{{- $size := "" -}}{{- if $w -}}{{- $size = printf `width="%d" height="%d"` $w $h | safeHTMLAttr -}}{{- end -}}
+<figure class="shot">
+  <label class="lightbox">
+    <input type="checkbox" class="lightbox-state" aria-label="Zoom: {{ .PlainText }}" autocomplete="off">
+    <img src="{{ $src }}" alt="{{ .PlainText }}" {{ $size }} loading="lazy">
+    <span class="lightbox-overlay"><img src="{{ $src }}" alt="" {{ $size }} loading="lazy"></span>
+  </label>
+  <figcaption aria-hidden="true">{{ .Text }}</figcaption>
+</figure>

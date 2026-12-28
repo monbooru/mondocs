@@ -1,6 +1,7 @@
 ---
 title: Tags
 weight: 20
+group: Find and tag
 ---
 
 A tag is a short label for one thing about a picture: `red_hair`,

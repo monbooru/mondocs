@@ -1,6 +1,7 @@
 ---
 title: Inbox
-weight: 30
+weight: 50
+group: Your images
 ---
 
 Every new image lands in the **inbox**, however it arrived: dropped

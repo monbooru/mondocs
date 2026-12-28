@@ -1,6 +1,7 @@
 ---
 title: Searching
 weight: 10
+group: Find and tag
 ---
 
 Type a tag in the search bar and you get every image that has it. Type two, `red_hair beach`,

@@ -70,7 +70,7 @@ do it from the batch bar.
 Type `system:` in the search bar for a list of every search filter,
 with hints for each.
 
-{{< tip >}}Press `?` on any page for the keyboard shortcuts that work
-there.{{< /tip >}}
+> [!TIP]
+> Press `?` on any page for the keyboard shortcuts that work there.
 
 ![The keyboard shortcuts overlay](shortcuts.webp)

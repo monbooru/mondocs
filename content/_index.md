@@ -9,6 +9,10 @@ pictures tags like `red_hair`, `character:hakurei_reimu` or
 If you have thousands of images and can never find the one you want,
 monbooru might help.
 
+[Install](getting-started/install.md) it, then follow
+[First steps](getting-started/first-steps/index.md), or
+[try the demo](https://demo.monbooru.com/) in your browser first.
+
 ![The gallery grid](gallery.webp)
 
 It's made for a local collection: your photos and videos, downloaded
@@ -21,6 +25,7 @@ monbooru never goes on the internet by itself. Downloading from boorus
 and looking up where an image came from are the job of the optional
 [addons](addons/_index.md).
 
+> [!WARNING]
 > **Keep it on your home network.** monbooru is meant for a trusted
 > network or a private VPN. It has an optional password but
 > isn't made for exposure to the open internet. If you expose it anyway,
@@ -29,7 +34,8 @@ and looking up where an image came from are the job of the optional
 ## What it can do
 
 - Tag and [search](guides/searching/index.md) your collection, with
-  categories, ratings and a safe-for-work ceiling you can flip on when
+  categories, ratings and a
+  [safe-for-work ceiling](guides/tags/index.md#ratings-and-the-sfw-ceiling) you can flip on when
   someone's looking over your shoulder.
 - Pick up new files on its own and put them in an
   [inbox](guides/inbox/index.md) until you've had a look.
@@ -44,13 +50,9 @@ and looking up where an image came from are the job of the optional
 - Hold several [galleries](guides/galleries/index.md), and
   [import a library](guides/migrating.md) from supported apps.
 
-## Where to start
-
-[Install](getting-started/install.md) it, then follow
-[First steps](getting-started/first-steps/index.md) to add and tag your
-first images. The [guides](guides/_index.md) cover each feature in
-turn, and [Advanced](advanced/_index.md) has the config file, GPU
-setup, themes and the API.
+The [guides](guides/_index.md) cover each feature in turn, and
+[Advanced](advanced/_index.md) has the config file, GPU setup, themes
+and the API.
 
 ## Addons
 

@@ -1,0 +1,6 @@
+{{ $pages := slice }}
+{{ range .Pages }}
+  {{ if or .IsPage (strings.TrimSpace .RawContent) }}{{ $pages = $pages | append . }}{{ end }}
+  {{ if .IsSection }}{{ range partial "order.html" . }}{{ $pages = $pages | append . }}{{ end }}{{ end }}
+{{ end }}
+{{ return $pages }}

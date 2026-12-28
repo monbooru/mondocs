@@ -24,6 +24,9 @@ enableDefault = true
 [markup.goldmark.renderHooks.link]
 enableDefault = true
 
+[markup.goldmark.parser]
+wrapStandAloneImageWithinParagraph = false
+
 [markup.highlight]
 noClasses = false
 

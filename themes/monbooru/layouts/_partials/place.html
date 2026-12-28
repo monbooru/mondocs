@@ -1,0 +1,5 @@
+{{ $place := "" }}
+{{ range (slice . | append .Ancestors) }}
+  {{ if and (not $place) .IsSection (not .IsHome) (or (strings.TrimSpace .RawContent) .Parent.IsHome) }}{{ $place = .Title }}{{ end }}
+{{ end }}
+{{ return $place }}

@@ -1,6 +1,7 @@
 ---
 title: Migrating
-weight: 90
+weight: 120
+group: Your library
 ---
 
 Coming from another app? monbooru's import (**Settings -> Galleries ->

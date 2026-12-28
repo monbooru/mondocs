@@ -1,6 +1,11 @@
 ---
 title: monsender
 weight: 40
+params:
+  github: https://github.com/monbooru/monsender
+cascade:
+  params:
+    github: https://github.com/monbooru/monsender
 ---
 
 monsender is a browser extension for Firefox and Chrome that sends

@@ -88,25 +88,29 @@ at once** under **Settings -> Models** (`tagger.prepare_parallel`,
 
 Start it with monbooru's address:
 
-    MONWORKER_MONBOORU_URL=http://192.168.1.10:8455 MONWORKER_NAME=gpu-box ./monworker
+```bash
+MONWORKER_MONBOORU_URL=http://192.168.1.10:8455 MONWORKER_NAME=gpu-box ./monworker
+```
 
 **Add a worker -> The worker reaches monbooru** gives you that line with
 your own address in it. Then approve the request in the Workers table.
 
 With Docker:
 
-    services:
-      monworker:
-        image: ghcr.io/monbooru/monworker:latest-cuda
-        environment:
-          MONWORKER_MONBOORU_URL: http://nas:8455
-          MONWORKER_NAME: gpu-box
-        ports: ["8457:8457"]
-        volumes: ["./models:/models", "./config:/config"]
-        deploy:
-          resources:
-            reservations:
-              devices: [{driver: nvidia, count: all, capabilities: [gpu]}]
+```yaml
+services:
+  monworker:
+    image: ghcr.io/monbooru/monworker:latest-cuda
+    environment:
+      MONWORKER_MONBOORU_URL: http://nas:8455
+      MONWORKER_NAME: gpu-box
+    ports: ["8457:8457"]
+    volumes: ["./models:/models", "./config:/config"]
+    deploy:
+      resources:
+        reservations:
+          devices: [{driver: nvidia, count: all, capabilities: [gpu]}]
+```
 
 The image runs as user 1000, which has to own both folders: create
 them before the first start, or Docker makes them as root.
@@ -122,7 +126,9 @@ only when you restart it.
 
 When the worker can't reach monbooru, monbooru reaches the worker instead. Start it with a token you make up:
 
-    MONWORKER_TOKEN=a-long-random-secret ./monworker
+```bash
+MONWORKER_TOKEN=a-long-random-secret ./monworker
+```
 
 Then, in **Add a worker -> monbooru reaches the worker**, give it a name,
 the worker's address and that token. The worker shows up once it answers.

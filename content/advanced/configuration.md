@@ -31,12 +31,20 @@ own paths, `log.level = "info"` and
 ```toml
 default_gallery = "default"      # the gallery loaded on startup
 setup_done      = false          # first-run setup page, desktop installs only
+```
 
+### `[[galleries]]`
+
+```toml
 [[galleries]]                    # one block per gallery
 name         = "default"
 gallery_path = "/gallery"        # the folder holding your images
 # booru = true is written by Settings -> Authentication, Danbooru compatible endpoint
+```
 
+### `[server]`
+
+```toml
 [server]
 bind_address  = "127.0.0.1:8455"          # the containers set 0.0.0.0:8455 instead
 base_url      = "http://localhost:8455"   # links back to monbooru and CORS; set it to a public domain you reach monbooru by
@@ -46,17 +54,29 @@ theme         = ""               # see Themes
 theme_color   = ""               # see Themes
 monloader_url = ""               # monloader's address as your browser sees it,
                                  # for the footer link; empty = no link
+```
 
+### `[monloader]`
+
+```toml
 [monloader]
 api_url = ""                     # the monloader address monbooru calls;
                                  # empty = the one learned at pairing
 # api_token, paused and allow_install are written by pairing, the
 # footer light and Settings -> Plugins
+```
 
+### `[paths]`
+
+```toml
 [paths]
 data_path  = "/data"             # databases, thumbnails, caches
 model_path = "/models"           # auto-tagger models, one subfolder each
+```
 
+### `[gallery]`
+
+```toml
 [gallery]
 watch_enabled         = true     # watch gallery folders for changes
 max_file_size_mb      = 2048     # larger files are skipped; 0 = no limit
@@ -67,7 +87,11 @@ auto_meta_tags        = true     # tag new files with what they are (highres, vi
 ignore                = ["@eaDir", "#recycle", "#snapshot", "@Recycle", ".@__thumb",
                          "$RECYCLE.BIN", ".Trash-*", ".Trashes", ".zfs", ".snapshots",
                          ".stversions", ".thumbnails", "._*"]   # never indexed
+```
 
+### `[tagger]`
+
+```toml
 [tagger]
 local_worker               = false   # run the monworker next to monbooru or on the PATH
 execution_provider         = "cpu"   # the local worker's; see Workers
@@ -90,7 +114,11 @@ disabled_categories  = ["meta"]              # optional, categories it never tag
 galleries            = ["default"]           # optional; missing = every gallery, [] = none
 
 # [[worker]] blocks are written by pairing and by Add a worker, see Workers
+```
 
+### `[auth]`
+
+```toml
 [auth]
 enable_password       = false    # see Password below
 password_hash         = ""
@@ -98,14 +126,26 @@ session_lifetime_days = 7
 # [[auth.tokens]] blocks are managed by Settings -> Authentication
 
 # [[plugin]] blocks are written by pairing and by Settings -> Plugins
+```
 
+### `[ui]`
+
+```toml
 [ui]
 page_size     = 40               # images per gallery page
 thumbnail_fit = "natural"        # "natural" (real shape) or "square" (cropped)
+```
 
+### `[log]`
+
+```toml
 [log]
 level = "warn"                   # warn / info / debug
+```
 
+### `[schedule]`
+
+```toml
 [schedule]                       # the nightly run, see Maintenance
 time                = "01:00"    # 24h, in the TZ timezone
 mode                = "at_time"  # at_time / at_time_catchup / on_start / off
@@ -124,7 +164,11 @@ lookup_booru        = ["anime"]  # unlisted actions run on every gallery; [] = n
 workers    = ["gpu-box"]         # only these workers; absent = any
 taggers    = ["wd-swinv2"]       # only these taggers; absent = every enabled one
 max_images = 500                 # at most this many images per gallery a run; absent = no limit
+```
 
+### `[relations]`
+
+```toml
 [relations]
 default_distance      = 4        # how alike two pictures must be to pair (0-12)
 default_session_order = "smallest_distance_first"  # or largest_file_first / random
@@ -132,7 +176,11 @@ incremental_on_ingest = true     # check each new image for near-duplicates; sav
                                  # Settings -> Relations turns this back on
 tag_pairs             = true     # also pair images that share rare tags
 tag_pair_threshold    = 0.85     # how strong that tag match must be (0.7-1)
+```
 
+### `[desktop]`
+
+```toml
 [desktop]
 tray = true                      # tray icon, on Windows
 ```
@@ -191,12 +239,15 @@ and a `password_hash` in the file. To make the hash:
 
 ```bash
 ./monbooru -hash-password 'your-password'
-# or with Docker:
+```
+
+With Docker:
+
+```bash
 docker exec -it monbooru monbooru -hash-password 'your-password'
 ```
 
-A login lasts `session_lifetime_days` (7 by default) or until monbooru
-restarts. Changing the password logs out every other browser.
+A login lasts `session_lifetime_days` or until monbooru restarts. Changing the password logs out every other browser.
 
 ## ComfyUI nodes
 
@@ -229,9 +280,8 @@ for the ones already in the gallery.
 - `-config <path>`: the config file to use.
 - `-hash-password <password>`: print a password hash and exit.
 - `-desktop`: the desktop profile (OS folders or a portable folder, a
-  log file, a browser at startup, the setup page). The archives, the
-  installers, the AppImage and the Flatpak have it on;
-  `-desktop=false` turns it off.
+  log file, a browser at startup, the setup page). The downloads have
+  it on; `-desktop=false` turns it off.
 - `-no-browser`: with `-desktop`, don't open a browser at startup.
 - `-version`: print the version and exit.
 - `healthcheck`: probe the local `/health` endpoint and exit 0 when

@@ -1,6 +1,7 @@
 ---
 title: Lookup
-weight: 95
+weight: 160
+group: With monloader
 ---
 
 A lookup asks the internet about one of your images: where does this

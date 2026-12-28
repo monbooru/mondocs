@@ -1,6 +1,7 @@
 ---
 title: Booru clients
-weight: 85
+weight: 150
+group: Your library
 ---
 
 Third-party booru clients such as Boorusama, LoliSnatcher or Grabber
@@ -31,9 +32,11 @@ its own key). Add one site per gallery you shared.
 ## What the clients can do
 
 The clients can browse, search and download, and nothing they do changes
-your gallery. Anyone who has an address can browse that gallery, even
-with a password set on monbooru, so be careful. Renaming a gallery
-changes its address.
+your gallery. Renaming a gallery changes its address.
+
+> [!WARNING]
+> Anyone who has an address can browse that gallery, even with a
+> password set on monbooru.
 
 ## Turning it off
 

@@ -86,7 +86,9 @@ capabilities are still there; see
 ## Locked out of the login
 
 After a few wrong passwords the login makes you wait before trying
-again. Wait a few minutes, or restart monbooru.
+again. Wait a few minutes, or restart monbooru. If you forgot the
+password, set a new one in the file; see
+[Password](configuration.md#password).
 
 ## The API answers 503 api_disabled
 

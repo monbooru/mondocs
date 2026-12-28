@@ -92,6 +92,8 @@ curate yourself, from monbooru (see
 [Contributing to the PTR](../../../../guides/ptr-contributions/index.md)).
 
 Create the account from the **Account** card on the PTR page. It's
-anonymous, and the account is its key: lose the key and you lose the
-account, so use the card's button to reveal it and keep a copy somewhere
-safe.
+anonymous.
+
+> [!WARNING]
+> The account is its key: lose the key and you lose the account. Use the
+> card's button to reveal it and keep a copy somewhere safe.

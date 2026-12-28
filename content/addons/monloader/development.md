@@ -60,12 +60,12 @@ What the outcomes mean is on [Downloading](guides/downloading/index.md#per-item-
 monloader is plain Go, with no cgo:
 
 ```bash
-make build      # injects the version from VERSION.md
-# or:
-go build -o monloader ./cmd/monloader
-
+make build
 ./monloader -config /path/to/monloader.toml
 ```
+
+`make build` injects the version from `VERSION.md`;
+`go build -o monloader ./cmd/monloader` works too.
 
 `main` is one snapshot per release and what a clone builds; `dev` is
 where the work happens, with the Go tests, and where pull requests go.

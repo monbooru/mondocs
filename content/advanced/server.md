@@ -9,7 +9,8 @@ other devices. Docker is the simplest way to get started.
 ## Reaching it from other devices
 
 The compose file only publishes the port on the machine itself, so
-change its `ports:` line for other machines to reach it.
+change its `ports:` line to `"8455:8455"` for other machines to reach
+it.
 
 ## Without Docker
 

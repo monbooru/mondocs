@@ -1,0 +1,12 @@
+{{ if eq .AlertType "tip" }}
+<div class="tip">
+  {{ partial "mascot.html" "sparkle-head" }}
+  <div><span class="tip-label">Tip</span>{{ .Text }}</div>
+</div>
+{{ else if eq .AlertType "warning" }}
+<div class="tip warning">
+  <div><span class="tip-label">Warning</span>{{ .Text }}</div>
+</div>
+{{ else }}
+<blockquote>{{ .Text }}</blockquote>
+{{ end }}

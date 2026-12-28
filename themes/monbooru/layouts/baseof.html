@@ -3,30 +3,30 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>{{ if .IsHome }}{{ site.Title }}{{ else }}{{ .Title }} - {{ site.Title }}{{ end }}</title>
+  <title>{{ if .IsHome }}{{ site.Title }}{{ else }}{{ .Title }}{{ with partial "place.html" . }}{{ if and (hasPrefix . "mon") (ne . $.Title) }} - {{ . }}{{ end }}{{ end }} - {{ site.Title }}{{ end }}</title>
   {{- with partial "target.html" . }}{{ if ne . $ }}
   <link rel="canonical" href="{{ .RelPermalink }}">
   <meta http-equiv="refresh" content="0; url={{ path.Base .RelPermalink }}">
   {{- end }}{{ end }}
   {{- if eq .Kind "404" }}
-  <script>(function () { var b = document.createElement('base'); b.href = {{ site.Params.root | default "/" }}; document.head.appendChild(b); })();</script>
+  <base {{ printf "href=%q" (replace (site.Params.root | default "/") "/" "&#47;") | safeHTMLAttr }}>
   {{- end }}
-  <script>try { if (localStorage.getItem('mondocs-theme') === 'light') document.documentElement.dataset.theme = 'light'; } catch (e) {}</script>
+  <script src="{{ "js/theme.js" | relURL }}"></script>
   <link rel="icon" type="image/png" href="{{ "favicon.png" | relURL }}">
   <link rel="stylesheet" href="{{ "css/main.css" | relURL }}">
-  <link rel="stylesheet" href="{{ "css/chroma.css" | relURL }}">
 </head>
 <body>
-  <input type="checkbox" id="sidebar-state">
+  <a href="#content" id="skip">skip to the page</a>
+  <input type="checkbox" id="sidebar-state" aria-label="Menu" aria-controls="sidebar" autocomplete="off">
   <header id="topbar">
-    <label for="sidebar-state" id="sidebar-toggle" aria-label="Toggle sidebar">&#9776;</label>
+    <label for="sidebar-state" id="sidebar-toggle" aria-hidden="true">&#9776;</label>
     <a href="{{ site.Home.RelPermalink }}" id="logo">
       <img src="{{ "logo.png" | relURL }}" alt="" class="topbar-logo art-dark"><img src="{{ "light/logo.png" | relURL }}" alt="" class="topbar-logo art-light"><span>{{ partial "wordmark.html" site.Title }}</span>
     </a>
-    <nav id="nav">
+    <nav id="nav" aria-label="Sections">
       {{ $first := .FirstSection }}
       {{ range site.Home.Sections }}
-      <a href="{{ (partial "target.html" .).RelPermalink }}"{{ if eq $first . }} class="active"{{ end }}>{{ .Title }}</a>
+      <a href="{{ (partial "target.html" .).RelPermalink }}"{{ if eq $first . }} class="active" aria-current="true"{{ end }}>{{ .Title }}</a>
       {{ end }}
     </nav>
     <div id="search" role="search">
@@ -34,23 +34,23 @@
       <div id="search-results" role="listbox" aria-label="Search results" hidden></div>
     </div>
     <div id="topbar-right">
-      <nav class="topbar-links">
-        <a href="{{ site.Params.demo }}" target="_blank" rel="noopener" title="Try monbooru in the browser">demo</a>
-        <a href="{{ site.Params.github }}" target="_blank" rel="noopener" title="monbooru on GitHub">repository</a>
-      </nav>
-      <div class="theme-switch" id="theme-switch"><span>theme:</span><button type="button" data-pick="dark">dark</button><span class="theme-sep">&middot;</span><button type="button" data-pick="light">light</button></div>
+      {{ partial "sitelinks.html" . }}
     </div>
   </header>
   <div id="layout">
+    <label for="sidebar-state" id="sidebar-shade" aria-hidden="true"></label>
     <aside id="sidebar">
-      <nav>
+      <nav aria-label="All pages">
         <ul class="tree">
-          <li><a href="{{ site.Home.RelPermalink }}"{{ if .IsHome }} class="active"{{ end }}>{{ site.Home.Title }}</a></li>
-          {{ partial "tree.html" (dict "section" site.Home "current" .) }}
+          <li><a href="{{ site.Home.RelPermalink }}"{{ if .IsHome }} class="active" aria-current="page"{{ end }}>{{ site.Home.Title }}</a></li>
+          {{ partial "tree.html" (dict "section" site.Home "current" . "fold" true) }}
         </ul>
       </nav>
+      <div id="sidebar-foot">
+        {{ partial "sitelinks.html" . }}
+      </div>
     </aside>
-    <main id="content">
+    <main id="content" tabindex="-1">
       {{ block "main" . }}{{ end }}
     </main>
   </div>

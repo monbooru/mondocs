@@ -1,13 +1,26 @@
-{{ $current := .current }}
+{{ $current := .current }}{{ $fold := .fold }}{{ $group := "" }}
 {{ range .section.Pages }}
-{{ if .IsSection }}
+{{ if and $fold .Params.group (ne .Params.group $group) }}
+{{ $group = .Params.group }}
+<li class="tree-group">{{ $group }}</li>
+{{ end }}
+{{ if not .IsSection }}
+<li><a href="{{ .RelPermalink }}"{{ if eq $current . }} class="active" aria-current="page"{{ end }}>{{ .Title }}</a>{{ if and $fold (eq $current .) }}{{ partial "outline.html" . }}{{ end }}</li>
+{{ else if $fold }}
 <li class="tree-branch">
-  <a href="{{ (partial "target.html" .).RelPermalink }}"{{ if eq $current . }} class="active"{{ end }}>{{ .Title }}</a>
+  <details{{ if or (eq $current .) ($current.IsDescendant .) (and $current.IsHome (in (slice "getting-started" "guides") .Section)) }} open{{ end }}>
+    <summary><a href="{{ (partial "target.html" .).RelPermalink }}"{{ if eq $current . }} class="active" aria-current="page"{{ end }}>{{ .Title }}</a></summary>
+    <ul>
+      {{ partial "tree.html" (dict "section" . "current" $current "fold" true) }}
+    </ul>
+  </details>
+</li>
+{{ else }}
+<li class="tree-branch">
+  <a href="{{ (partial "target.html" .).RelPermalink }}">{{ .Title }}</a>
   <ul>
     {{ partial "tree.html" (dict "section" . "current" $current) }}
   </ul>
 </li>
-{{ else }}
-<li><a href="{{ .RelPermalink }}"{{ if eq $current . }} class="active"{{ end }}>{{ .Title }}</a></li>
 {{ end }}
 {{ end }}

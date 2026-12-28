@@ -1,10 +1,12 @@
 {{ define "main" }}
 <article class="doc">
-  <div class="notfound">
+  <div class="mascot-page">
     {{ partial "mascot.html" "lost" }}
-    <div class="notfound-text">
-      <div class="doc-head"><h1>Page not found</h1></div>
-      <p>This page does not exist, or it moved. <a href="{{ site.Home.RelPermalink }}">Back to the documentation</a>, or pick a section in the sidebar.</p>
+    <div class="mascot-page-text">
+      <h1 class="mascot-page-code">404</h1>
+      <p class="mascot-page-title">Nothing here. (&#65507;&#65374;&#65507;;)</p>
+      <p>The page may have moved. Search for it, or pick one in the sidebar.</p>
+      <p><a class="mascot-page-back" href="{{ site.Home.RelPermalink }}">&larr; Back to the docs</a></p>
     </div>
   </div>
 </article>

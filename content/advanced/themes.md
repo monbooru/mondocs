@@ -31,8 +31,7 @@ The other drawings are `mascot-hello.png` (the first-run setup page),
 `mascot-sparkle.png` and `mascot-sleep-head.png` (monloader only), and
 `mascot-sparkle-head.png` (beside a running job). The registry's
 `light` theme and its `examples/themes/starter` carry every one of
-them. A theme without a
-drawing shows none there.
+them.
 
 It shows up in the picker straight away. On first start monbooru
 copies its light theme to `themes/light/` as an example to start

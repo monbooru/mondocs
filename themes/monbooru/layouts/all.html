@@ -1,5 +1,6 @@
 {{ define "main" }}
 <article class="doc">
+  {{ partial "crumbs.html" . }}
   <div class="doc-head">
     <h1>{{ .Title }}</h1>
     {{ if and .File .IsPage (not .Lastmod.IsZero) }}
@@ -10,20 +11,16 @@
   {{ .Content }}
 </article>
 {{ if .File }}
-{{ $prev := "" }}{{ $next := "" }}
-{{ if not .IsSection }}
-  {{ $pages := .CurrentSection.RegularPages }}
-  {{ range $i, $p := $pages }}
-    {{ if eq $p $ }}
-      {{ if gt $i 0 }}{{ $prev = index $pages (sub $i 1) }}{{ end }}
-      {{ if lt (add $i 1) (len $pages) }}{{ $next = index $pages (add $i 1) }}{{ end }}
-    {{ end }}
-  {{ end }}
+{{ $prev := "" }}{{ $next := "" }}{{ $seen := false }}
+{{ range slice site.Home | append (partialCached "order.html" site.Home) }}
+  {{ if eq . $ }}{{ $seen = true }}
+  {{ else if not $seen }}{{ $prev = . }}
+  {{ else if not $next }}{{ $next = . }}{{ end }}
 {{ end }}
-{{ if or $prev $next }}
-<nav class="pagenav">
-  <span>{{ with $prev }}<a href="{{ .RelPermalink }}">&larr; {{ .Title }}</a>{{ end }}</span>
-  <span>{{ with $next }}<a href="{{ .RelPermalink }}">{{ .Title }} &rarr;</a>{{ end }}</span>
+{{ if $seen }}
+<nav class="pagenav" aria-label="Previous and next page">
+  <span>{{ with $prev }}<a rel="prev" href="{{ .RelPermalink }}">&larr; {{ partial "steplabel.html" (dict "to" . "from" $) }}</a>{{ end }}</span>
+  <span>{{ with $next }}<a rel="next" href="{{ .RelPermalink }}">{{ partial "steplabel.html" (dict "to" . "from" $) }} &rarr;</a>{{ end }}</span>
 </nav>
 {{ end }}
 {{ end }}

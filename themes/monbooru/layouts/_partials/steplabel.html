@@ -1,0 +1,2 @@
+{{- $place := partial "place.html" .to -}}
+{{- if not (in (slice "" (partial "place.html" .from) .to.Title) $place) }}<span class="pagenav-place">{{ $place }}:</span> {{ end }}{{ .to.Title -}}

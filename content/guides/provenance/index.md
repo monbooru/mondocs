@@ -1,6 +1,7 @@
 ---
 title: Sources and notes
-weight: 28
+weight: 60
+group: Your images
 ---
 
 Besides its tags, an image can remember where it came from and what

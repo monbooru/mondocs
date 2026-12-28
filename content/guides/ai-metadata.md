@@ -1,6 +1,7 @@
 ---
 title: AI metadata
-weight: 40
+weight: 70
+group: Your images
 ---
 
 Stable Diffusion tools like A1111, Forge and ComfyUI save how an image

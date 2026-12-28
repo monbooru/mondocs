@@ -1,6 +1,7 @@
 ---
 title: Collections
-weight: 70
+weight: 90
+group: Your images
 ---
 
 A collection is a named set of images, in an order if you want one: a

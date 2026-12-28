@@ -1,0 +1,9 @@
+{{ $heads := slice }}
+{{ range .Fragments.Headings }}{{ range .Headings }}{{ $heads = $heads | append . }}{{ end }}{{ end }}
+{{ if gt (len $heads) 1 }}
+<ul class="outline" aria-label="On this page">
+  {{ range $heads }}
+  <li><a href="#{{ .ID }}">{{ .Title | plainify | safeHTML }}</a></li>
+  {{ end }}
+</ul>
+{{ end }}

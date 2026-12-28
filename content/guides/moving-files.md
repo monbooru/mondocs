@@ -1,6 +1,7 @@
 ---
 title: Moving and renaming files
-weight: 75
+weight: 130
+group: Your library
 ---
 
 You can reorganize your files without leaving monbooru. Moves and

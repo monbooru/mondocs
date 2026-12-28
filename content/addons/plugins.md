@@ -9,8 +9,11 @@ page of its own in the top menu. Anyone can write one, in any
 language.
 
 A plugin works on your library through monbooru's API, and it can
-show its own pages. Those pages open inside monbooru and can do
-anything you can do there. Only run plugins you trust.
+show its own pages. Those pages open inside monbooru.
+
+> [!WARNING]
+> A plugin's pages can do anything you can do in monbooru. Only run
+> plugins you trust.
 
 ## What a plugin adds
 
@@ -45,10 +48,8 @@ To write your own, see [Writing a plugin](../advanced/writing-plugins.md).
 ## Installing one
 
 monloader's [Registry](registry/index.md) page installs a plugin in
-one click. Without monloader, the registry's
-[README](https://github.com/monbooru/registry#downloading-from-the-registry)
-says how to get a plugin's folder: drop it into `plugins/`, next to
-`monbooru.toml`.
+one click. [Without monloader](registry/index.md#without-monloader),
+drop the plugin's folder into `plugins/`, next to `monbooru.toml`.
 
 Either way it shows up under **Settings -> Plugins** switched off, and
 nothing runs until you press **Enable**. monbooru first shows you what

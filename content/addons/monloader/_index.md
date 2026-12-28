@@ -1,6 +1,11 @@
 ---
 title: monloader
 weight: 30
+params:
+  github: https://github.com/monbooru/monloader
+cascade:
+  params:
+    github: https://github.com/monbooru/monloader
 ---
 
 monloader is the downloader that feeds [monbooru](../../_index.md).

@@ -1,0 +1,7 @@
+{{- with .Ancestors.Reverse }}{{ if gt (len .) 2 }}
+<nav class="crumbs" aria-label="Where this page is">
+  {{- range after 1 . -}}
+  {{ if strings.TrimSpace .RawContent }}<a href="{{ .RelPermalink }}">{{ .Title }}</a>{{ else }}<span>{{ .Title }}</span>{{ end }}<span class="crumb-sep">&gt;</span>
+  {{- end -}}
+</nav>
+{{- end }}{{ end }}

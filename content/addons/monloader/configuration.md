@@ -13,13 +13,21 @@ only in the file.
 
 ```toml
 setup_done = false                       # first-run setup page, desktop installs only
+```
 
+### `[server]`
+
+```toml
 [server]
 bind_address = "0.0.0.0:8456"
 base_url     = "http://localhost:8456"   # shown on the API docs page; set it to a domain you reach monloader by
 name         = ""                        # rename the UI; empty = monloader
 theme        = ""                        # dark, light or a theme in themes/, see Look below; empty = dark
+```
 
+### `[monbooru]`
+
+```toml
 [monbooru]
 api_url         = "http://monbooru:8455" # where monloader reaches monbooru
 api_token       = ""                     # written by pairing
@@ -28,19 +36,31 @@ web_url         = ""                     # monbooru's address as your browser se
                                          # apps run on this machine, else no links
 default_gallery = ""                     # empty = monbooru's active gallery
 paused          = false                  # set by the footer light's pause
+```
 
+### `[downloader]`
+
+```toml
 [downloader]
 concurrency            = 1               # downloads at once; applies on restart
 max_items_per_job      = 200             # posts per job for a tag search
 default_folder         = ""              # monbooru subfolder for downloads; blank = monbooru's "Where received files go"
 success_retention_days = 3               # clear succeeded jobs after this many days; 0 = never
 history_retention_days = 14              # clear every other finished job after this many days; 0 = never
+```
 
+### `[tags]`
+
+```toml
 [tags]
 rules           = {}                     # tag rules for every site and the PTR, after a site's own
 drop_categories = []                     # monbooru categories left out of every push; "*" = all of them
 blacklist       = []                     # a post matching any of these rules is skipped before download
+```
 
+### `[gallerydl]`
+
+```toml
 [gallerydl]
 binary_path   = "gallery-dl"
 config_path   = "/config/gallery-dl.json"          # written by monloader
@@ -49,16 +69,28 @@ cookies_dir   = "/config/cookies"
 sleep_request = 1.0                      # seconds between requests to a site
 raw_config    = ""                       # extra gallery-dl config, see below
 supportedsites_path = ""                 # site table override; empty = the built-in one
+```
 
+### `[auth]`
+
+```toml
 [auth]
 enable_password       = false            # see Password below
 password_hash         = ""
 session_lifetime_days = 7
 # named API tokens live under [[auth.tokens]]; create them in Settings -> Authentication
+```
 
+### `[log]`
+
+```toml
 [log]
 level = "warn"                           # warn / info / debug
+```
 
+### `[ptr]`
+
+```toml
 [ptr]                                    # see Hydrus PTR
 enabled      = false
 paused       = false                     # set by the PTR page's pause and resume
@@ -68,7 +100,11 @@ access_key   = ""                        # empty = the public read-only key
 fetch_sleep  = 1.0                       # seconds between update downloads
 min_free_gb  = 90                        # free space needed to start syncing
 commit_sleep = 1.0                       # seconds between contribution uploads
+```
 
+### `[lookup]`
+
+```toml
 [lookup]                                 # see Reverse lookup
 min_similarity         = 80              # percent
 scheduled_daily_budget = 25              # images a day for monbooru's nightly run
@@ -81,10 +117,18 @@ order = 2                                # position in the lookup chain
 order   = 3
 api_key = ""
 # url = "https://..."                    # only if the service moves
+```
 
+### `[desktop]`
+
+```toml
 [desktop]
 tray = true                              # tray icon, on Windows
+```
 
+### `[[sites]]`
+
+```toml
 [[sites]]                                # one block per site you configured
 name         = "gelbooru"                # gallery-dl's name for the site
 api_key      = ""
@@ -101,21 +145,37 @@ blacklist    = []                        # adds to [tags] blacklist for this sit
 drop_categories = []                     # adds to [tags] drop_categories for this site
 lookup_order = 4                         # position in the lookup chain; 0 = not asked
 listed       = true                      # keeps the site on the Sites page with nothing else set
+```
 
+### `[[tag_overrides]]`
+
+```toml
 [[tag_overrides]]                        # like a row of a site's Category map, and wins over it
 site = "e621"                            # the name of a [[sites]] block
 from = "species"
 to   = "general"                         # empty = drop
+```
 
+### `[[rating_overrides]]`
+
+```toml
 [[rating_overrides]]                     # like a row of a site's Rating map, and wins over it
 site = "somebooru"
 from = "x"
 to   = "explicit"
+```
 
+### `[[host_labels]]`
+
+```toml
 [[host_labels]]                          # the source label for a host no site covers
 host  = "static.example.org"
 label = "example"
+```
 
+### `[registry]`
+
+```toml
 [registry]                               # see Registry; set with the page's Options
 check_on_open = true                     # read the registry when the page opens
 check_daily   = true                     # ask once a day whether a plugin was withdrawn
@@ -185,15 +245,13 @@ desktop builds.
 
 To manage the monbooru token yourself instead of pairing, put a
 monbooru API token with read and write permissions in
-`monbooru.api_token` or `MONLOADER_MONBOORU_API_TOKEN`. There's no
-field for it in the Settings page.
+`monbooru.api_token` or `MONLOADER_MONBOORU_API_TOKEN`.
 
 ## gallery-dl
 
 **Settings -> Advanced** can install any gallery-dl release without
 waiting for a monloader update, and go back to the bundled version in
-one click. The installed copy is kept with monloader's own files, so
-it survives updates.
+one click. The installed copy survives updates.
 
 To try a fix before gallery-dl releases it, type `nightly` in
 **Install a release** for the newest nightly build, or a nightly's date
@@ -217,11 +275,10 @@ is read where monloader runs, so in Docker it has to be a path inside
 the container. Restart monloader for a new extractor to show in the
 Sites search.
 
-Downloads pass through a scratch folder and are deleted from it once
-monbooru has them. In Docker it doesn't need a volume; mount a `tmpfs`
-at `/work` if you'd like it in RAM. The models you install from the
-Registry are downloaded there too and kept for a week, so leave room
-for them.
+Downloads pass through a scratch folder, `/work` in Docker. It doesn't
+need a volume; mount a `tmpfs` there if you'd like it in RAM. The
+models you install from the Registry stay in it for a week, so leave
+room for them.
 
 ## Password
 
@@ -230,7 +287,11 @@ Authentication**, or hash one and put it in the file:
 
 ```bash
 ./monloader -hash-password 'your-password'
-# or with Docker:
+```
+
+With Docker:
+
+```bash
 docker exec -it monloader monloader -hash-password 'your-password'
 ```
 
@@ -240,12 +301,9 @@ Put the result in `auth.password_hash` and set
 ## Look
 
 `name` under `[server]` changes the name in the top bar and page
-titles. monloader takes the same theme folders as monbooru: install
-one from the [Registry](../registry/index.md) page or put one in `themes/`,
-next to `monloader.toml`, and pick it under **Settings -> Themes**
-(`theme` holds the choice). A theme's logo, tab
-icon and drawings come with it. See
-[Themes](../../advanced/themes.md).
+titles. monloader takes the same [theme](../../advanced/themes.md)
+folders as monbooru: put one in `themes/`, next to `monloader.toml`,
+and pick it under **Settings -> Themes**.
 
 ## Log levels
 

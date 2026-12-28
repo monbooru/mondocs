@@ -1,6 +1,7 @@
 ---
 title: Galleries
-weight: 80
+weight: 110
+group: Your library
 ---
 
 A gallery is a folder of images with its own database: its own tags

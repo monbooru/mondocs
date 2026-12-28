@@ -13,7 +13,12 @@ program and end up in the same place, a web page at
 1. Grab [`docker/docker-compose.yml`](https://github.com/monbooru/monbooru/blob/main/docker/docker-compose.yml)
    from the monbooru repository and edit the volume paths so they
    point at your folders.
-2. `docker compose up -d`
+2. Start it:
+
+   ```bash
+   docker compose up -d
+   ```
+
 3. Open `http://localhost:8455`.
 
 | Mount | What goes there |
@@ -23,8 +28,9 @@ program and end up in the same place, a web page at
 | `/config` | `monbooru.toml`, themes and plugins |
 | `/models` | the local worker's auto-tagger models |
 
-Keep `/data` on a persistent volume: it holds everything monbooru
-knows about your files.
+> [!WARNING]
+> Keep `/data` on a persistent volume: it holds everything monbooru
+> knows about your files.
 
 The compose file uses `ghcr.io/monbooru/monbooru:latest`. Change the
 tag to choose where auto-tagging runs: `latest` on the CPU,
@@ -37,6 +43,13 @@ for how to turn it on.
 The compose file only answers on the machine it runs on. To open
 monbooru from another device, see
 [Running on a server](../advanced/server.md).
+
+To update, pull the new image and start it again:
+
+```bash
+docker compose pull
+docker compose up -d
+```
 
 The container runs as user `1000:1000`, the usual first user on a
 Linux machine. Change `user:` in the compose file to your own uid:gid

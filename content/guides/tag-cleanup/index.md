@@ -1,6 +1,7 @@
 ---
 title: Cleaning up tags
-weight: 25
+weight: 30
+group: Find and tag
 ---
 
 Tags from several sites and models end up with more than one name for

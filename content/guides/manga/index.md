@@ -1,6 +1,7 @@
 ---
 title: Manga and comic archives
-weight: 35
+weight: 100
+group: Your images
 ---
 
 A CBZ or ZIP archive full of images is treated as one item: one

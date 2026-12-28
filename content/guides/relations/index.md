@@ -1,6 +1,7 @@
 ---
 title: Relations
-weight: 60
+weight: 80
+group: Your images
 ---
 
 Collections that grow over years pick up near-copies: the same picture
