@@ -62,8 +62,8 @@ monloader_url = ""               # monloader's address as your browser sees it,
 [monloader]
 api_url = ""                     # the monloader address monbooru calls;
                                  # empty = the one learned at pairing
-# api_token, paused and allow_install are written by pairing, the
-# footer light and Settings -> Plugins
+# api_token, paused and installs_off are written by pairing, the
+# footer light and Settings -> Plugins and themes
 ```
 
 ### `[paths]`
@@ -125,7 +125,7 @@ password_hash         = ""
 session_lifetime_days = 7
 # [[auth.tokens]] blocks are managed by Settings -> Authentication
 
-# [[plugin]] blocks are written by pairing and by Settings -> Plugins
+# [[plugin]] blocks are written by pairing and by Settings -> Plugins and themes
 ```
 
 ### `[ui]`
@@ -134,6 +134,8 @@ session_lifetime_days = 7
 [ui]
 page_size     = 40               # images per gallery page
 thumbnail_fit = "natural"        # "natural" (real shape) or "square" (cropped)
+skip_confirm_remove_tags  = false # true = no question before removing tags, aliases or implications
+skip_confirm_delete_image = false # true = no question before deleting an image from its page
 ```
 
 ### `[log]`

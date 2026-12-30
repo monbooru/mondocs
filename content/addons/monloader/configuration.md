@@ -33,7 +33,8 @@ api_url         = "http://monbooru:8455" # where monloader reaches monbooru
 api_token       = ""                     # written by pairing
 web_url         = ""                     # monbooru's address as your browser sees
                                          # it, for links; empty = api_url when both
-                                         # apps run on this machine, else no links
+                                         # apps run on this machine and monloader is
+                                         # not open to the LAN, else no links
 default_gallery = ""                     # empty = monbooru's active gallery
 paused          = false                  # set by the footer light's pause
 ```
@@ -220,6 +221,7 @@ it in the compose file instead.
 | `MONLOADER_GALLERYDL_SLEEP_REQUEST` | `gallerydl.sleep_request` |
 | `MONLOADER_AUTH_ENABLE_PASSWORD` | `auth.enable_password` |
 | `MONLOADER_AUTH_PASSWORD_HASH` | `auth.password_hash` |
+| `MONLOADER_AUTH_SESSION_LIFETIME_DAYS` | `auth.session_lifetime_days` |
 | `MONLOADER_LOG_LEVEL` | `log.level` |
 | `MONLOADER_PTR_ENABLED` | `ptr.enabled` |
 | `MONLOADER_PTR_DATA_PATH` | `ptr.data_path` |

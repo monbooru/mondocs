@@ -39,7 +39,7 @@ can rely on:
 | `rate_limited` | the site said to slow down |
 | `network_unreachable` | the site's host couldn't be found or reached |
 | `download_failed` | gallery-dl failed for another reason |
-| `mapping_failed` | the post had no usable file |
+| `mapping_failed` | the post's metadata or file couldn't be used |
 | `file_too_large` | monbooru refused the file for its size |
 | `monbooru_unreachable` | monbooru didn't answer |
 | `monbooru_rejected` | monbooru answered with an error |
@@ -84,12 +84,11 @@ How monloader reads a site is data, not code: each known site has a
 profile, a small JSON file. The profile tab of a site's dialog
 ([Metadata mapping](guides/mapping/index.md#editing-a-sites-profile))
 writes yours to `profiles/<site>.json` next to the config, on top of
-the shipped one. The shipped profiles are the same files, and the
-[registry](https://github.com/monbooru/registry/tree/main/sites) holds
-the newest ones. Contributing a fix or a new site is a pull request
-there, and the **share** tab of the site's dialog prepares it: it
-checks your file, leaves your credentials out and opens GitHub with
-it.
+the registry's. The registry's profiles are the same files, under
+[`sites/`](https://github.com/monbooru/registry/tree/main/sites).
+Contributing a fix or a new site is a pull request there, and the
+**share** tab of the site's dialog prepares it: it checks your file,
+leaves your credentials out and opens GitHub with it.
 
 | Field | Purpose |
 |---|---|

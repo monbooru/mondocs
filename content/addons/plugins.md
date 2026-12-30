@@ -51,7 +51,7 @@ monloader's [Registry](registry/index.md) page installs a plugin in
 one click. [Without monloader](registry/index.md#without-monloader),
 drop the plugin's folder into `plugins/`, next to `monbooru.toml`.
 
-Either way it shows up under **Settings -> Plugins** switched off, and
+Either way it shows up under **Settings -> Plugins and themes** switched off, and
 nothing runs until you press **Enable**. monbooru first shows you what
 the plugin may do with your library, where it will appear and the
 exact command monbooru will run.

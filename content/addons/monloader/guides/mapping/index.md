@@ -6,7 +6,7 @@ weight: 30
 Each site has its own tag categories and rating letters. monloader
 translates them into monbooru's, so a site's `circle` tags land in
 `artist` and its `parody` tags in `copyright`. It uses a profile per
-site (the shipped ones, with your edits on top) and a generic fallback
+site (the registry's, with your edits on top) and a generic fallback
 for the rest. To drop tags or skip posts, see [Rules](../rules/index.md).
 
 ## Tags

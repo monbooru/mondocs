@@ -56,7 +56,8 @@ strength** finds more variants and makes a longer queue.
 ![One pair in a relations session](session.webp)
 
 **Relations -> Start a session** shows you the queued pairs side by
-side, one at a time. Decide what each pair is, or skip it for later.
+side, one at a time. Decide what each pair is, or skip it for later;
+**[undo last]** takes your last decision back.
 The line between the two images says why they were paired: how close
 their fingerprints are, which rare tags they share, or both.
 

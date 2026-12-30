@@ -4,7 +4,7 @@ weight: 20
 ---
 
 Two themes come with monbooru: `dark` (the default) and `light`. You
-pick between them under **Settings -> Plugins -> Themes**, and the
+pick between them under **Settings -> Plugins and themes -> Themes**, and the
 choice applies at once. The
 [registry](https://github.com/monbooru/registry) has more: monloader's
 [Registry](../addons/registry/index.md) page installs one, or you copy

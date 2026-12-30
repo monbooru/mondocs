@@ -35,7 +35,7 @@ folders unless you change it.
 
 ## Naming files as they arrive
 
-**Settings -> General -> Where received files go** decides where
+**Settings -> Files -> Where received files go** decides where
 uploads and files sent by other apps land, and what they're called.
 Both halves take the same tokens: `inbox/{year}-{month}` and
 `{name}-{hash:8}` file and name every incoming file. Files

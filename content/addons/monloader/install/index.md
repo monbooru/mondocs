@@ -55,8 +55,8 @@ A Flatpak keeps all of it under
 
 The portable and installed builds open a browser on a short setup page
 the first time they start. Under **Connect to monbooru**, check the
-**monbooru API URL**; the default fits a monbooru on the same computer.
-If monbooru is already running, tick **Pair with monbooru**.
+**monbooru API URL**; the default fits a monbooru on the same computer,
+and **Pair with monbooru** is ticked when one answers there.
 Under **Who can open monloader?**, pick **Other devices on the LAN
 too** if monsender will send from a browser on another device; **Only
 this computer** keeps monloader to this machine.
@@ -67,7 +67,8 @@ this computer** keeps monloader to this machine.
    **Settings -> Monbooru**, then click **Connect to monbooru** under
    **Pairing**. The default address is right with monbooru's compose
    file, or on the same computer.
-2. In monbooru, approve the request under **Settings -> Plugins**,
+2. In monbooru, approve the request under
+   **Settings -> Plugins and themes**,
    unless it's
    [approved automatically](../../pairing.md#pairing-without-a-click).
 

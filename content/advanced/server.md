@@ -25,10 +25,10 @@ starting it as a service,
 Everything monbooru makes still lands in that folder, so backing up
 is copying one directory.
 
-An empty `monbooru.toml` next to the program is what makes a copy
-portable. The AppImage behaves like an installed app; put an empty
-`monbooru.toml` next to the `.AppImage` and it keeps everything beside
-it instead.
+A `monbooru.portable` file next to the program is what makes a copy
+portable, and every archive has one. The AppImage behaves like an
+installed app; put an empty `monbooru.portable` next to the
+`.AppImage` and it keeps everything beside it instead.
 
 ## Where to put the data folder
 

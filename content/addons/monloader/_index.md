@@ -17,9 +17,9 @@ rating and source, and hands them to monbooru.
 
 The downloading itself is done by
 [gallery-dl](https://github.com/mikf/gallery-dl), so any site
-gallery-dl supports works. monloader adds a download queue, turns each
-site's tags and ratings into monbooru's, and ships corrections for the
-sites it knows well.
+gallery-dl supports works. monloader adds a download queue and turns
+each site's tags and ratings into monbooru's, with a profile for each
+site it knows well.
 
 It also works the other way round. For an image you already have,
 monloader can search the boorus by the file's hash or by image

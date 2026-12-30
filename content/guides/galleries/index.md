@@ -33,7 +33,7 @@ from another drive without moving anything.
 A gallery inside another gallery's folder keeps that folder to
 itself: the outer gallery stops indexing it.
 
-**Settings -> General -> Ignored files and folders** lists what no
+**Settings -> Files -> Ignored files and folders** lists what no
 gallery should index. It starts with the clutter NAS boxes, trash bins
 and snapshot tools leave behind (`@eaDir`, `#recycle`, `.Trash-*`...).
 Images the list newly covers are marked missing on the next sync,

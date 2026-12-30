@@ -6,7 +6,7 @@ weight: 35
 The [auto-tagger guide](../guides/auto-tagger/index.md) covers
 installing and running taggers. This page is about putting a model in
 place by hand, bringing your own, and the files behind a tagger's
-mappings. Tagging on a GPU is on
+rules. Tagging on a GPU is on
 [Workers](workers.md#running-on-a-gpu).
 
 ## Installing a model by hand
@@ -93,7 +93,7 @@ examples.
 
 ## Label rules (dispatch.json)
 
-The mappings tab of a tagger's **Configure** dialog is the easy way to
+The rules tab of a tagger's **Configure** dialog is the easy way to
 change where a label goes. It saves your rules in the data folder as
 `<tagger>.dispatch.json` (`wd-swinv2.dispatch.json`, say). You can
 also write or share that file by hand:
@@ -122,7 +122,7 @@ paired, the label rules of the
 added in monloader come in between: they replace the model's own, and
 yours replace them.
 
-**Import rules**, in the mappings tab, adds the rules a
+**Import rules**, in the rules tab, adds the rules a
 [rule set](https://github.com/monbooru/registry/tree/main/rules) has for
 that tagger to yours. A label you already have a rule for keeps it. The
 rules are copied once: a newer version of the set is imported again by

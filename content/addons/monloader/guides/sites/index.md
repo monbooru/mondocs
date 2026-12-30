@@ -3,12 +3,17 @@ title: Sites and credentials
 weight: 20
 ---
 
-monloader works with every site gallery-dl supports, out of the box
+monloader works with every site gallery-dl supports
 (see [gallery-dl's list](https://github.com/mikf/gallery-dl/blob/master/docs/supportedsites.md)).
-It ships tuned profiles for the popular boorus and falls back to a
+It has tuned profiles for the popular boorus and falls back to a
 generic one for everything else. You only need to set a site up when
 it wants a login, when you want its downloads in a particular gallery,
 or when its tags need fixing.
+
+The profiles come from the [registry](../../../registry/index.md).
+monloader fetches them the first time it starts, and downloads wait
+until they're in. If it can't reach the registry, **Download without them**
+starts the queue on the generic profile.
 
 ## The Sites page
 

@@ -3,14 +3,17 @@ title: Building from source
 weight: 50
 ---
 
-monbooru is a Go program. From a checkout of the
+monbooru is a Go program that builds with cgo, so it needs a C
+compiler. From a checkout of the
 [repository](https://github.com/monbooru/monbooru):
 
 ```bash
-CGO_ENABLED=0 go build -o monbooru ./cmd/monbooru
+make build
 
 ./monbooru -config /path/to/monbooru.toml
 ```
+
+`make build` passes the build tags a bare `go build` leaves out.
 
 With no config file, the first run writes `monbooru.toml` in the
 working directory (or wherever `-config` points), with its data and
@@ -20,7 +23,7 @@ somewhere else; the keys are on [Configuration](configuration.md).
 The auto-tagger runs in monworker, a separate program monbooru finds
 next to itself or on the `PATH`, or on another machine (see
 [Workers](workers.md)). Building it from its
-[repository](https://github.com/monbooru/monworker) needs cgo, and it
+[repository](https://github.com/monbooru/monworker) needs cgo too, and it
 runs with the ONNX Runtime library next to it or where `ORT_LIB_PATH`
 points. Video, AVIF and JPEG XL thumbnails
 and the animated previews need `ffmpeg` and `ffprobe`, on the `PATH`

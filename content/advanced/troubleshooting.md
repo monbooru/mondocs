@@ -65,7 +65,7 @@ or pair a worker on another machine. See [Workers](workers.md).
 ## New files don't show up
 
 Check that they're inside the gallery folder, under the size limit
-in **Settings -> General**, and in a supported format, then press the
+in **Settings -> Files**, and in a supported format, then press the
 sync button. A file the watcher missed is always picked up by a sync.
 
 ## The watcher stops with "no space left on device"
@@ -74,7 +74,7 @@ That's Linux's limit on watched folders (`inotify limit hit` in the
 log). Raise `fs.inotify.max_user_watches` on the host, not inside the
 container, and restart. If raising it changes nothing, raise
 `fs.inotify.max_user_instances` too. Or turn the watcher off in
-**Settings -> General** and sync by hand.
+**Settings -> Files** and sync by hand.
 
 ## Moving or deleting a file fails with a permission error
 
@@ -82,6 +82,13 @@ The file belongs to another user. Make it writable for the user
 monbooru runs as. On Docker, check that the `CHOWN` and `DAC_OVERRIDE`
 capabilities are still there; see
 [Docker details](server.md#docker-details).
+
+## An image's page has no Copy image button
+
+A browser only lets a page use the clipboard over https or on
+`localhost`, so the button is left out at a plain `http://` address on
+your network. The browser's own **Copy image**, on a right click, does
+the same.
 
 ## Locked out of the login
 

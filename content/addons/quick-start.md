@@ -21,7 +21,7 @@ started it. Open `http://localhost:8456`.
 
 monloader asks monbooru to pair as it starts. A new monbooru approves
 it on its own for its first ten minutes; otherwise approve the request
-in monbooru under **Settings -> Plugins**.
+in monbooru under **Settings -> Plugins and themes**.
 [Pairing with monbooru](monloader/install/index.md#pair-it-with-monbooru)
 has the steps with pictures.
 

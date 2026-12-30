@@ -56,13 +56,13 @@ below the threshold are dropped. You can set it per category: raise
 category one image can get, and unticking a category stops the model
 from producing it at all.
 
-### Mappings
+### Rules
 
 Every label the model knows, and the tag it turns into.
 Change a label's category, rename it, or drop it when the model keeps
 getting it wrong. Changes apply from the next run.
 
-![The mappings tab, with one label dropped by a custom rule](configure-mappings.webp)
+![The rules tab, with one label dropped by a rule of yours](configure-mappings.webp)
 
 When several models are enabled, they all run and their results are
 merged, so a tag two models agree on is added once.

@@ -11,8 +11,9 @@ itself or into the monbooru it's paired with.
 ![The monloader Registry page, on its themes tab](registry.webp)
 
 monloader reads the list from the registry repository when you open the page or press
-**Refresh**. [Rule sets](../monloader/guides/rules/index.md#rule-sets),
-site profiles and themes for monloader go straight into monloader. A
+**Refresh**. [Rule sets](../monloader/guides/rules/index.md#rule-sets)
+and themes for monloader go straight into monloader, and the **sites**
+tab syncs every site profile at once. A
 theme, a model or a plugin for monbooru goes through monbooru: a model
 onto the worker you pick, a plugin switched off until you
 [enable it there](../plugins.md#installing-one). Apps are links to
@@ -20,10 +21,10 @@ third party apps that work with monbooru; nothing is installed.
 
 ## Installing into monbooru
 
-Before monloader can install anything into monbooru, monbooru has to
-allow it: in monbooru, open monloader's row under
-**Settings -> Plugins**, tick **can install plugins, themes and models
-from the monbooru registry** and press **Save**.
+Once paired, monloader can install into monbooru. To stop it, open
+monloader's row under **Settings -> Plugins and themes** in monbooru,
+untick **can install plugins, themes and models from the monbooru
+registry** and press **Save**.
 
 monbooru still never goes online: monloader does the downloading, from
 GitHub and, for models, from Hugging Face, and sends the files over.

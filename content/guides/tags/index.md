@@ -90,7 +90,7 @@ few more. They go in `meta` and use Danbooru's names.
 
 They don't count as tagging: `tagged:false` still finds an image
 nobody has tagged. Turn them off with **Automatically generate meta
-tags from the file** under **Settings -> General**. **Settings ->
+tags from the file** under **Settings -> Files**. **Settings ->
 Maintenance** adds them to the images you already have or takes them
 all off.
 

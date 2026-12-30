@@ -29,7 +29,7 @@ pair: you approve it with **Enable**.
 ## Pairing without a click
 
 monloader and workers can be approved as they ask. Under
-**Settings -> Plugins**, press **Accept pairings for 10 minutes**,
+**Settings -> Plugins and themes**, press **Accept pairings for 10 minutes**,
 then start or connect them: each one asking from your own network is
 approved on arrival and listed under **Paired automatically**. A new
 install does this by itself for its first ten minutes, and the desktop
